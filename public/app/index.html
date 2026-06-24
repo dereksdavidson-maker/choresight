@@ -1,0 +1,4691 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="hemingway">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Inter:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     THEME: HEMINGWAY (Default)
+     Understated, masculine, literary
+     ============================================ */
+  [data-theme="hemingway"] {
+    --bg-primary: #f5f1e8;
+    --bg-secondary: #ebe6d9;
+    --bg-card: #f5f1e8;
+    --text-primary: #2c2416;
+    --text-secondary: #5c5445;
+    --text-muted: #8a8376;
+    --accent-primary: #355e3b;
+    --accent-primary-dark: #2a4a2f;
+    --accent-urgent: #8b4513;
+    --accent-urgent-dark: #6b3410;
+    --accent-danger: #a04035;
+    --border: #c9c2b3;
+    --border-light: #d9d4c7;
+    --completed-bg: rgba(53, 94, 59, 0.1);
+    --active-bg: rgba(139, 69, 19, 0.1);
+    --snoozed-bg: rgba(138, 131, 118, 0.15);
+    --today-bg: #f5f1e8;
+    --today-border: #355e3b;
+    --font-main: 'Libre Baskerville', Georgia, serif;
+    --font-mono: 'Special Elite', 'Courier New', monospace;
+    --radius: 0px;
+    --shadow: none;
+    --heading-transform: uppercase;
+    --heading-spacing: 0.15em;
+    --transition: 0.2s;
+  }
+
+  /* ============================================
+     THEME: CLEAN
+     Minimal, modern, stark
+     ============================================ */
+  [data-theme="clean"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-card: #ffffff;
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-muted: #868e96;
+    --accent-primary: #212529;
+    --accent-primary-dark: #000000;
+    --accent-urgent: #212529;
+    --accent-urgent-dark: #000000;
+    --accent-danger: #dc3545;
+    --border: #dee2e6;
+    --border-light: #e9ecef;
+    --completed-bg: #f8f9fa;
+    --active-bg: #fff3cd;
+    --snoozed-bg: #f8f9fa;
+    --today-bg: #f8f9fa;
+    --today-border: #212529;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'SF Mono', 'Consolas', monospace;
+    --radius: 4px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+    --heading-transform: none;
+    --heading-spacing: -0.01em;
+    --transition: 0.15s;
+  }
+
+  /* ============================================
+     THEME: FUN
+     Colorful, friendly, engaging for kids
+     ============================================ */
+  [data-theme="fun"] {
+    --bg-primary: #fef6e4;
+    --bg-secondary: #f3d2c1;
+    --bg-card: #ffffff;
+    --text-primary: #001858;
+    --text-secondary: #172c66;
+    --text-muted: #8492a6;
+    --accent-primary: #f582ae;
+    --accent-primary-dark: #e05c8c;
+    --accent-urgent: #ff8906;
+    --accent-urgent-dark: #e07800;
+    --accent-danger: #e53170;
+    --border: #f3d2c1;
+    --border-light: #f9e4d4;
+    --completed-bg: #d4f5d4;
+    --active-bg: #fff0d4;
+    --snoozed-bg: #e8e4f4;
+    --today-bg: #d4f0ff;
+    --today-border: #00a6fb;
+    --font-main: 'Nunito', 'Comic Sans MS', cursive, sans-serif;
+    --font-mono: 'Nunito', sans-serif;
+    --radius: 12px;
+    --shadow: 0 4px 12px rgba(0,0,0,0.1);
+    --heading-transform: none;
+    --heading-spacing: 0;
+    --transition: 0.25s;
+  }
+
+  /* ============================================
+     THEME: ROOMMATES
+     Chill, modern, young adult shared living
+     ============================================ */
+  [data-theme="roommates"] {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-card: #0f3460;
+    --text-primary: #eaeaea;
+    --text-secondary: #b8b8b8;
+    --text-muted: #7a7a8c;
+    --accent-primary: #00d9ff;
+    --accent-primary-dark: #00b8d4;
+    --accent-urgent: #ff6b6b;
+    --accent-urgent-dark: #ee5a5a;
+    --accent-danger: #ff6b6b;
+    --border: #2a2a4a;
+    --border-light: #3a3a5a;
+    --completed-bg: rgba(0, 217, 255, 0.15);
+    --active-bg: rgba(255, 107, 107, 0.2);
+    --snoozed-bg: rgba(122, 122, 140, 0.2);
+    --today-bg: #1a1a2e;
+    --today-border: #00d9ff;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'SF Mono', 'Consolas', monospace;
+    --radius: 8px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.3);
+    --heading-transform: none;
+    --heading-spacing: 0;
+    --transition: 0.2s;
+  }
+
+  /* ============================================
+     THEME: TEACHER
+     Professional, warm, organized classroom feel
+     ============================================ */
+  [data-theme="teacher"] {
+    --bg-primary: #fdfbf7;
+    --bg-secondary: #fff8e7;
+    --bg-card: #ffffff;
+    --text-primary: #2d3748;
+    --text-secondary: #4a5568;
+    --text-muted: #718096;
+    --accent-primary: #2b6cb0;
+    --accent-primary-dark: #2c5282;
+    --accent-urgent: #c53030;
+    --accent-urgent-dark: #9b2c2c;
+    --accent-danger: #c53030;
+    --border: #e2e8f0;
+    --border-light: #edf2f7;
+    --completed-bg: #c6f6d5;
+    --active-bg: #fed7d7;
+    --snoozed-bg: #e2e8f0;
+    --today-bg: #ebf8ff;
+    --today-border: #2b6cb0;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'SF Mono', 'Consolas', monospace;
+    --radius: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --heading-transform: none;
+    --heading-spacing: 0;
+    --transition: 0.15s;
+  }
+
+  /* ============================================
+     BASE STYLES (use CSS variables)
+     ============================================ */
+  * { box-sizing: border-box; }
+  
+  body { 
+    font-family: var(--font-main);
+    margin: 0;
+    padding: 20px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    transition: background var(--transition), color var(--transition);
+  }
+  
+  h1, h2, h3 { 
+    font-weight: 600;
+    letter-spacing: var(--heading-spacing);
+    text-transform: var(--heading-transform);
+  }
+  
+  h1 { 
+    text-align: center;
+    margin: 0 0 20px 0;
+    font-size: 1.5em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+  }
+
+  /* Settings Bar Select */
+  #settings-bar select {
+    font-family: var(--font-main);
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-radius: var(--radius);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  #settings-bar select:hover {
+    border-color: var(--text-secondary);
+  }
+  #settings-bar select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  
+  /* Toggle Switch */
+  .toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .toggle-label input[type="checkbox"] {
+    appearance: none;
+    width: 36px;
+    height: 20px;
+    background: var(--border);
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    transition: background var(--transition);
+  }
+  .toggle-label input[type="checkbox"]::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    background: var(--bg-card);
+    transition: transform var(--transition);
+  }
+  .toggle-label input[type="checkbox"]:checked {
+    background: var(--accent-primary);
+  }
+  .toggle-label input[type="checkbox"]:checked::before {
+    transform: translateX(16px);
+  }
+  
+  /* Settings button */
+  .settings-btn {
+    font-family: var(--font-main);
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border-radius: var(--radius);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .settings-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+  
+  /* Theme label - more subtle */
+  .theme-label {
+    opacity: 0.7;
+    transition: opacity var(--transition);
+  }
+  .theme-label:hover {
+    opacity: 1;
+  }
+  
+  /* Assignee dropdown on task */
+  .assignee-row {
+    display: none;
+    width: 100%;
+    margin-top: 6px;
+  }
+  .multiuser-mode .assignee-row {
+    display: block;
+  }
+  .assignee-select {
+    font-family: var(--font-main);
+    width: 100%;
+    padding: 4px 6px;
+    font-size: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .assignee-select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  
+  /* Assignee colors */
+  .assignee-indicator {
+    display: none;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-top: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .multiuser-mode .assignee-indicator {
+    display: inline-block;
+  }
+  .assignee-indicator.color-0 { background: #e3f2fd; color: #1565c0; }
+  .assignee-indicator.color-1 { background: #fce4ec; color: #c2185b; }
+  .assignee-indicator.color-2 { background: #e8f5e9; color: #2e7d32; }
+  .assignee-indicator.color-3 { background: #fff3e0; color: #e65100; }
+  .assignee-indicator.color-4 { background: #f3e5f5; color: #7b1fa2; }
+  .assignee-indicator.color-5 { background: #e0f7fa; color: #00838f; }
+  .assignee-indicator.color-6 { background: #fbe9e7; color: #bf360c; }
+  .assignee-indicator.color-7 { background: #f1f8e9; color: #558b2f; }
+  
+  /* Dark mode assignee colors */
+  [data-theme="roommates"] .assignee-indicator.color-0 { background: #1565c0; color: #e3f2fd; }
+  [data-theme="roommates"] .assignee-indicator.color-1 { background: #c2185b; color: #fce4ec; }
+  [data-theme="roommates"] .assignee-indicator.color-2 { background: #2e7d32; color: #e8f5e9; }
+  [data-theme="roommates"] .assignee-indicator.color-3 { background: #e65100; color: #fff3e0; }
+  [data-theme="roommates"] .assignee-indicator.color-4 { background: #7b1fa2; color: #f3e5f5; }
+  [data-theme="roommates"] .assignee-indicator.color-5 { background: #00838f; color: #e0f7fa; }
+  [data-theme="roommates"] .assignee-indicator.color-6 { background: #bf360c; color: #fbe9e7; }
+  [data-theme="roommates"] .assignee-indicator.color-7 { background: #558b2f; color: #f1f8e9; }
+
+  /* Feature toggle visibility */
+  body:not(.show-calendar) .calendar-day { display: none; }
+  
+  body:not(.show-snooze) .snooze-btn { display: none; }
+  body:not(.show-snooze) #snoozed-section { display: none; }
+  
+  body:not(.show-history) #history-section { display: none; }
+
+  /* ==========================================
+     GRID LAYOUTS - Desktop (calendar visible)
+     ========================================== */
+  
+  /* SNOOZE ON + CALENDAR ON: Needs Sorting spans Must+Should */
+  body.show-snooze.show-calendar #uncategorized-section { grid-column: 1 / 3; grid-row: 2 / 4; }
+  body.show-snooze.show-calendar #snoozed-section { grid-column: 1 / 3; grid-row: 4; }
+  body.show-snooze.show-calendar #must-section { grid-column: 3 / 8; grid-row: 2; }
+  body.show-snooze.show-calendar #should-section { grid-column: 3 / 8; grid-row: 3; }
+  body.show-snooze.show-calendar #could-section { grid-column: 3 / 8; grid-row: 4; }
+  body.show-snooze.show-calendar #completed-section { grid-column: 1 / 8; grid-row: 5; }
+  body.show-snooze.show-calendar #history-section { grid-column: 1 / 8; grid-row: 6; }
+  
+  /* SNOOZE OFF + CALENDAR ON: Needs Sorting spans Must+Should+Could */
+  body:not(.show-snooze).show-calendar #uncategorized-section { grid-column: 1 / 3; grid-row: 2 / 5; }
+  body:not(.show-snooze).show-calendar #must-section { grid-column: 3 / 8; grid-row: 2; }
+  body:not(.show-snooze).show-calendar #should-section { grid-column: 3 / 8; grid-row: 3; }
+  body:not(.show-snooze).show-calendar #could-section { grid-column: 3 / 8; grid-row: 4; }
+  body:not(.show-snooze).show-calendar #completed-section { grid-column: 1 / 8; grid-row: 5; }
+  body:not(.show-snooze).show-calendar #history-section { grid-column: 1 / 8; grid-row: 6; }
+  
+  /* ==========================================
+     GRID LAYOUTS - Desktop (calendar hidden)
+     ========================================== */
+  
+  /* SNOOZE ON + CALENDAR OFF: Shift up one row */
+  body.show-snooze:not(.show-calendar) #uncategorized-section { grid-column: 1 / 3; grid-row: 1 / 3; }
+  body.show-snooze:not(.show-calendar) #snoozed-section { grid-column: 1 / 3; grid-row: 3; }
+  body.show-snooze:not(.show-calendar) #must-section { grid-column: 3 / 8; grid-row: 1; }
+  body.show-snooze:not(.show-calendar) #should-section { grid-column: 3 / 8; grid-row: 2; }
+  body.show-snooze:not(.show-calendar) #could-section { grid-column: 3 / 8; grid-row: 3; }
+  body.show-snooze:not(.show-calendar) #completed-section { grid-column: 1 / 8; grid-row: 4; }
+  body.show-snooze:not(.show-calendar) #history-section { grid-column: 1 / 8; grid-row: 5; }
+  
+  /* SNOOZE OFF + CALENDAR OFF: Needs Sorting spans all 3 rows */
+  body:not(.show-snooze):not(.show-calendar) #uncategorized-section { grid-column: 1 / 3; grid-row: 1 / 4; }
+  body:not(.show-snooze):not(.show-calendar) #must-section { grid-column: 3 / 8; grid-row: 1; }
+  body:not(.show-snooze):not(.show-calendar) #should-section { grid-column: 3 / 8; grid-row: 2; }
+  body:not(.show-snooze):not(.show-calendar) #could-section { grid-column: 3 / 8; grid-row: 3; }
+  body:not(.show-snooze):not(.show-calendar) #completed-section { grid-column: 1 / 8; grid-row: 4; }
+  body:not(.show-snooze):not(.show-calendar) #history-section { grid-column: 1 / 8; grid-row: 5; }
+
+  /* Top bar - unified settings and user controls */
+  #top-bar {
+    background: var(--bg-primary);
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .top-bar-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .top-bar-left h1 {
+    margin: 0;
+    font-size: 1.3em;
+    color: var(--text-primary);
+  }
+  .top-bar-right {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .top-bar-right button {
+    font-family: var(--font-main);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    padding: 0;
+    text-transform: uppercase;
+  }
+  .top-bar-right button:hover {
+    color: var(--accent-primary);
+  }
+  .top-bar-right #account-btn {
+    text-transform: none;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .top-bar-right #account-btn:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+  .top-bar-right #signout-btn {
+    color: var(--accent-danger);
+    border: 1px solid var(--accent-danger);
+    padding: 4px 12px;
+    border-radius: var(--radius);
+  }
+  .top-bar-right #signout-btn:hover {
+    background: var(--accent-danger);
+    color: white;
+  }
+
+  /* Auth */
+  #auth-container { 
+    text-align: center;
+    margin: 40px 0;
+  }
+  #auth-container button { 
+    font-family: var(--font-main);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    text-transform: var(--heading-transform);
+    transition: background var(--transition);
+    border-radius: var(--radius);
+  }
+  #auth-container button:hover { 
+    background: var(--text-secondary);
+  }
+  
+  #app-content { display: none; }
+  
+  /* Add Form */
+  #addForm {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto 20px auto;
+    box-shadow: var(--shadow);
+    transition: all var(--transition);
+  }
+  #addForm input[type="text"] { 
+    font-family: var(--font-mono);
+    padding: 10px 12px;
+    width: 220px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 14px;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+  #addForm input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  #addForm input[type="number"] { 
+    font-family: var(--font-mono);
+    padding: 10px 8px;
+    width: 55px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 14px;
+    text-align: center;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+  #addForm input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  #addForm label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: var(--heading-transform);
+    letter-spacing: 0.05em;
+  }
+  #addForm button { 
+    font-family: var(--font-main);
+    padding: 10px 25px;
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    text-transform: var(--heading-transform);
+    letter-spacing: 0.1em;
+    transition: background var(--transition);
+    border-radius: var(--radius);
+  }
+  #addForm button:hover { 
+    background: var(--accent-primary-dark);
+  }
+  #addForm button.secondary-btn {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  #addForm button.secondary-btn:hover {
+    background: var(--bg-card);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+  
+  /* Grid Layout */
+  #main-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: auto minmax(200px, 1fr) minmax(200px, 1fr) minmax(200px, 1fr) auto auto;
+    gap: 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  /* Calendar Row */
+  .calendar-day {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    transition: all var(--transition);
+  }
+  .calendar-day h3 {
+    margin: 0 0 10px 0;
+    font-size: 11px;
+    text-align: center;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .calendar-day.today { 
+    background: var(--today-bg);
+    border: 2px solid var(--today-border);
+  }
+  .calendar-day.today h3 {
+    color: var(--accent-primary);
+  }
+  .calendar-day label { 
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-transform: var(--heading-transform);
+    letter-spacing: 0.05em;
+  }
+  .calendar-day input[type="text"] { 
+    font-family: var(--font-mono);
+    width: 100%; 
+    padding: 5px;
+    font-size: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+  .calendar-day input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  .calendar-day .day-tasks {
+    flex-grow: 1;
+    min-height: 30px;
+    background: rgba(255,255,255,0.3);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 5px;
+    margin-top: 8px;
+    overflow-y: auto;
+  }
+  .calendar-day .day-tasks .task {
+    width: 100%;
+    height: auto;
+    min-height: 24px;
+    font-size: 10px;
+    padding: 4px;
+  }
+  
+  /* Task Sections */
+  section {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+    box-shadow: var(--shadow);
+    transition: all var(--transition);
+    align-self: stretch;
+  }
+  section h2 {
+    margin: 0 0 12px 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .taskList {
+    flex-grow: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    overflow-y: auto;
+    align-content: flex-start;
+  }
+  
+  /* Grid Placement handled by conditional CSS below based on show-calendar and show-snooze classes */
+  #completed-section { max-height: 200px; }
+  
+  /* Uncategorized section needs more height when spanning multiple rows */
+  #uncategorized-section { max-height: none; }
+  
+  /* Section-specific styling */
+  #must-section { border-left: 3px solid var(--accent-urgent); }
+  #must-section h2 { color: var(--accent-urgent); }
+  #should-section { border-left: 3px solid var(--accent-primary); }
+  #should-section h2 { color: var(--accent-primary); }
+  #could-section { border-left: 3px solid var(--text-muted); }
+  #completed-section { background: var(--completed-bg); }
+  #completed-section h2 { color: var(--accent-primary); }
+  
+  /* Right column sections stay compact, left column can stretch */
+  #must-section, #should-section, #could-section { overflow-y: auto; }
+  #snoozed-section { max-height: none; }
+  
+  /* History Section */
+  #history-section { 
+    max-height: 180px;
+    background: var(--bg-primary);
+  }
+  #history-section h2 { 
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .history-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    font-size: 12px;
+  }
+  .history-item {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background var(--transition);
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-item .action { 
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .history-item .time { 
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+  .history-completed { border-left: 2px solid var(--accent-primary); }
+  .history-snoozed { border-left: 2px solid var(--accent-urgent); }
+  
+  /* Tasks */
+  .task {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    cursor: grab;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 135px;
+    min-height: 90px;
+    text-align: left;
+    font-size: 12px;
+    transition: all var(--transition);
+    box-shadow: var(--shadow);
+  }
+  .task:hover {
+    border-color: var(--text-secondary);
+  }
+  .task.dragging { opacity: 0.5; cursor: grabbing; }
+  .task.completed { 
+    background: var(--completed-bg);
+    border-color: var(--accent-primary);
+  }
+  .task.active { 
+    background: var(--active-bg);
+    border-left: 3px solid var(--accent-urgent);
+  }
+  .task.snoozed { 
+    background: var(--snoozed-bg);
+    opacity: 0.8;
+  }
+  
+  .task-header { 
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+  }
+  .task-header input[type="checkbox"] { 
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    margin-top: 2px;
+    accent-color: var(--accent-primary);
+  }
+  .task-title {
+    flex-grow: 1;
+    font-weight: 600;
+    font-size: 13px;
+    outline: none;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+  }
+  .task-title[contenteditable]:focus { 
+    border-bottom: 1px solid var(--text-primary);
+  }
+  
+  .meta { 
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .countdown { 
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+  .countdown.editable { 
+    cursor: pointer;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+  .countdown.editable:hover { 
+    color: var(--text-primary);
+  }
+  .snooze-info { 
+    font-size: 9px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  
+  /* Buttons */
+  .task-buttons { 
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  button.delete-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 4px;
+    transition: color var(--transition);
+  }
+  button.delete-btn:hover { 
+    color: var(--accent-danger);
+  }
+  
+  button.snooze-btn {
+    font-family: var(--font-main);
+    background: none;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-size: 9px;
+    padding: 3px 8px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all var(--transition);
+    border-radius: var(--radius);
+  }
+  button.snooze-btn:hover { 
+    background: var(--bg-secondary);
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+  }
+  button.snooze-btn:disabled { 
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  button.info-btn {
+    background: none;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-size: 10px;
+    padding: 2px 6px;
+    cursor: pointer;
+    transition: all var(--transition);
+    border-radius: var(--radius);
+  }
+  button.info-btn:hover { 
+    background: var(--bg-secondary);
+    border-color: var(--text-secondary);
+  }
+  
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+  .modal-overlay.show { display: flex; }
+  
+  .modal {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    min-width: 320px;
+    max-width: 420px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  .modal h3 { 
+    margin: 0 0 20px 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+  }
+  .modal label { 
+    display: block;
+    margin: 15px 0 8px 0;
+    font-size: 11px;
+    text-transform: var(--heading-transform);
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+  }
+  .modal input { 
+    font-family: var(--font-mono);
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 14px;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+  .modal input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  .modal .info-row { 
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 8px 0;
+    font-style: italic;
+  }
+  
+  .modal-buttons { 
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+  }
+  .modal-buttons button { 
+    font-family: var(--font-main);
+    flex: 1;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    text-transform: var(--heading-transform);
+    letter-spacing: 0.1em;
+    transition: background var(--transition);
+    border-radius: var(--radius);
+  }
+  .modal-buttons .save-btn { 
+    background: var(--accent-primary);
+    color: white;
+  }
+  .modal-buttons .save-btn:hover { 
+    background: var(--accent-primary-dark);
+  }
+  .modal-buttons .cancel-btn { 
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .modal-buttons .cancel-btn:hover { 
+    background: var(--bg-secondary);
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: var(--radius);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+
+  /* Fun theme specific - make checkboxes bigger for kids */
+  [data-theme="fun"] .task-header input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+  [data-theme="fun"] .task {
+    min-height: 100px;
+  }
+  [data-theme="fun"] .task-title {
+    font-size: 14px;
+  }
+  [data-theme="fun"] h1 {
+    font-size: 1.8em;
+  }
+  [data-theme="fun"] #addForm button {
+    font-size: 14px;
+    padding: 12px 30px;
+  }
+
+  /* Roommates theme specific - dark mode adjustments */
+  [data-theme="roommates"] #auth-container button {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+  }
+  [data-theme="roommates"] #auth-container button:hover {
+    background: var(--accent-primary-dark);
+  }
+  [data-theme="roommates"] .modal-buttons .save-btn {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+  }
+  [data-theme="roommates"] #addForm button {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+  }
+  [data-theme="roommates"] #signout-btn {
+    color: var(--accent-urgent);
+    border-color: var(--accent-urgent);
+  }
+  [data-theme="roommates"] #signout-btn:hover {
+    background: var(--accent-urgent);
+    color: var(--bg-primary);
+  }
+  [data-theme="roommates"] h1 {
+    font-size: 1.6em;
+    letter-spacing: 0.05em;
+  }
+  [data-theme="roommates"] .calendar-day .day-tasks {
+    background: rgba(255,255,255,0.05);
+  }
+  [data-theme="roommates"] #theme-switcher select {
+    background: var(--bg-card);
+    color: var(--text-primary);
+  }
+
+  /* Teacher theme specific - warm professional feel */
+  [data-theme="teacher"] #must-section {
+    border-left-color: var(--accent-urgent);
+    background: #fff5f5;
+  }
+  [data-theme="teacher"] #completed-section {
+    background: #f0fff4;
+  }
+  [data-theme="teacher"] .task.active {
+    background: #fff5f5;
+  }
+  [data-theme="teacher"] h1 {
+    color: var(--accent-primary);
+  }
+  [data-theme="teacher"] h2 {
+    font-weight: 500;
+  }
+  
+  /* Responsive */
+  @media (max-width: 900px) {
+    #main-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+    .calendar-day, section {
+      grid-column: 1 !important;
+      grid-row: auto !important;
+    }
+    #main-grid { display: flex; flex-direction: column; }
+    section { max-height: 400px; }
+    #settings-bar {
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    #settings-bar {
+      gap: 8px;
+      padding: 10px 15px;
+    }
+    .toggle-label {
+      font-size: 9px;
+    }
+    .toggle-label input[type="checkbox"] {
+      width: 30px;
+      height: 16px;
+    }
+    .toggle-label input[type="checkbox"]::before {
+      width: 12px;
+      height: 12px;
+    }
+    .toggle-label input[type="checkbox"]:checked::before {
+      transform: translateX(14px);
+    }
+    #settings-bar select {
+      font-size: 11px;
+      padding: 6px 8px;
+    }
+  }
+
+  /* ============================================
+     SUBSCRIPTION SCREENS
+     ============================================ */
+  
+  /* Welcome Screen */
+  #welcome-screen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-primary);
+    z-index: 2000;
+    padding: 40px 20px;
+    overflow-y: auto;
+  }
+  #welcome-screen.show { display: block; }
+  
+  .welcome-content {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .welcome-content h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+  }
+  .welcome-content p {
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    line-height: 1.7;
+  }
+  .welcome-content .feature-list {
+    text-align: left;
+    margin: 30px 0;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .welcome-content .feature-list li {
+    margin: 10px 0;
+    color: var(--text-secondary);
+  }
+  
+  /* Pricing Cards */
+  .pricing-cards {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0;
+  }
+  .pricing-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    min-width: 140px;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .pricing-card:hover {
+    border-color: var(--accent-primary);
+  }
+  .pricing-card.popular {
+    border-color: var(--accent-primary);
+    position: relative;
+  }
+  .pricing-card.popular::before {
+    content: 'Best Value';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-primary);
+    color: white;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pricing-card .period {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pricing-card .price {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 10px 0;
+  }
+  .pricing-card .price span {
+    font-size: 0.5em;
+    color: var(--text-muted);
+  }
+  .pricing-card .savings {
+    font-size: 11px;
+    color: var(--accent-primary);
+  }
+  
+  /* Trial Banner */
+  #trial-banner {
+    display: none;
+    background: var(--accent-primary);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+  #trial-banner.show { display: block; }
+  #trial-banner a {
+    color: white;
+    text-decoration: underline;
+    margin-left: 10px;
+  }
+  
+  /* Past Due Banner */
+  #pastdue-banner {
+    display: none;
+    background: var(--accent-danger);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+  #pastdue-banner.show { display: block; }
+  #pastdue-banner button {
+    background: white;
+    color: var(--accent-danger);
+    border: none;
+    padding: 5px 15px;
+    margin-left: 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 12px;
+  }
+  
+  /* Soft Paywall */
+  #soft-paywall {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-secondary);
+    border-top: 2px solid var(--accent-urgent);
+    padding: 20px;
+    text-align: center;
+    z-index: 1500;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  }
+  #soft-paywall.show { display: block; }
+  #soft-paywall h3 {
+    margin: 0 0 10px 0;
+    color: var(--text-primary);
+  }
+  #soft-paywall p {
+    color: var(--text-secondary);
+    margin: 0 0 15px 0;
+    font-size: 14px;
+  }
+  #soft-paywall button {
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-main);
+  }
+  
+  /* Hard Paywall */
+  #hard-paywall {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-primary);
+    z-index: 2000;
+    padding: 40px 20px;
+    overflow-y: auto;
+  }
+  #hard-paywall.show { display: block; }
+  
+  .paywall-content {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .paywall-content h2 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+  }
+  .paywall-content p {
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+  }
+  
+  /* Onboarding - Task Templates */
+  #onboarding-screen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-primary);
+    z-index: 2000;
+    padding: 40px 20px;
+    overflow-y: auto;
+  }
+  #onboarding-screen.show { display: block; }
+  
+  .onboarding-content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .onboarding-content h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+  }
+  .onboarding-content > p {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+  }
+  
+  .template-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  .template-category {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .template-category:hover {
+    border-color: var(--accent-primary);
+  }
+  .template-category.selected {
+    border-color: var(--accent-primary);
+    background: var(--completed-bg);
+  }
+  .template-category h4 {
+    margin: 0 0 5px 0;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .template-category h4 .checkmark {
+    display: none;
+    color: var(--accent-primary);
+  }
+  .template-category.selected h4 .checkmark {
+    display: inline;
+  }
+  .template-category p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  
+  .onboarding-actions {
+    text-align: center;
+    margin-top: 20px;
+  }
+  .onboarding-actions button {
+    font-family: var(--font-main);
+    padding: 12px 40px;
+    font-size: 14px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    margin: 0 10px;
+  }
+  .onboarding-actions .primary-btn {
+    background: var(--accent-primary);
+    color: white;
+  }
+  .onboarding-actions .secondary-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  
+  /* Invite Modal */
+  #invite-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2001;
+    justify-content: center;
+    align-items: center;
+  }
+  #invite-modal.show { display: flex; }
+  
+  .invite-modal-content {
+    background: var(--bg-primary);
+    border-radius: var(--radius);
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+  }
+  .invite-modal-content h3 {
+    margin: 0 0 20px 0;
+    color: var(--text-primary);
+  }
+  .invite-modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    margin-bottom: 15px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+  .invite-modal-content .cost-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .invite-modal-content .modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+  .invite-modal-content button {
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-main);
+  }
+  
+  /* Pending Invites Banner */
+  #pending-invites-banner {
+    display: none;
+    background: var(--accent-primary);
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 13px;
+  }
+  #pending-invites-banner.show { display: block; }
+  #pending-invites-banner button {
+    background: white;
+    color: var(--accent-primary);
+    border: none;
+    padding: 5px 15px;
+    margin-left: 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 12px;
+  }
+  
+  /* Team Members List */
+  .team-members {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+  }
+  .team-members h4 {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .team-member {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .team-member:last-child { border-bottom: none; }
+  .team-member .member-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .team-member .member-role {
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--bg-secondary);
+    padding: 2px 8px;
+    border-radius: var(--radius);
+  }
+  .team-member .remove-btn {
+    background: none;
+    border: none;
+    color: var(--accent-danger);
+    cursor: pointer;
+    font-size: 12px;
+  }
+  
+  /* Invite Button in Settings */
+  #invite-team-btn {
+    display: none;
+    background: none;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    margin-left: 10px;
+  }
+  body.multiuser-mode #invite-team-btn {
+    display: inline-block;
+  }
+  #invite-team-btn:hover {
+    background: var(--bg-secondary);
+    border-color: var(--text-secondary);
+  }
+  
+  /* Modal Overlay (shared) */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2001;
+    justify-content: center;
+    align-items: center;
+  }
+  .modal-overlay.show { display: flex; }
+  
+  .modal-overlay .modal {
+    background: var(--bg-primary);
+    border-radius: var(--radius);
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .modal-overlay .modal h3 {
+    margin: 0 0 20px 0;
+    color: var(--text-primary);
+  }
+  .modal-overlay .modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+  .modal-overlay button {
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-main);
+    border: none;
+  }
+  .modal-overlay .primary-btn {
+    background: var(--accent-primary);
+    color: white;
+  }
+  .modal-overlay .secondary-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .modal-overlay .cancel-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  
+  /* Templates Modal */
+  .templates-modal {
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  
+  /* Help Modal */
+  .help-modal {
+    max-width: 450px;
+  }
+  .help-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .help-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--transition);
+  }
+  .help-option:hover {
+    border-color: var(--accent-primary);
+    background: var(--bg-card);
+  }
+  .help-option-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .help-option-content h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: var(--text-primary);
+  }
+  .help-option-content p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .contact-form {
+    margin-bottom: 20px;
+  }
+  .contact-form h4 {
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font-main);
+    font-size: 14px;
+    resize: vertical;
+    background: var(--bg-card);
+    color: var(--text-primary);
+  }
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  .contact-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .contact-status {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .contact-status.success {
+    color: var(--accent-primary);
+  }
+  .contact-status.error {
+    color: #c0392b;
+  }
+  
+  /* Warning modal */
+  .warning-modal {
+    max-width: 400px;
+  }
+  .warning-modal p {
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .warning-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .warning-checkbox input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .warning-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .warning-buttons button {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-family: var(--font-main);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .warning-buttons .cancel-btn {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .warning-buttons .confirm-btn {
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+  }
+  
+  .template-categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .template-category-btn {
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13px;
+    text-align: left;
+    transition: all var(--transition);
+  }
+  .template-category-btn:hover {
+    border-color: var(--accent-primary);
+    background: var(--bg-card);
+  }
+  .template-loops {
+    margin-bottom: 20px;
+  }
+  .template-loops .back-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0;
+    margin-bottom: 12px;
+  }
+  .template-loops .back-btn:hover {
+    color: var(--accent-primary);
+  }
+  .template-loops h4 {
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .template-loop-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .template-loop-item .loop-info {
+    flex: 1;
+  }
+  .template-loop-item .loop-interval {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .template-loop-item .add-loop-btn {
+    padding: 4px 12px;
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 11px;
+  }
+  .template-loop-item .add-loop-btn:hover {
+    opacity: 0.9;
+  }
+  .template-loop-item .add-loop-btn:disabled {
+    background: var(--border);
+    cursor: default;
+  }
+  .template-loop-item.added {
+    opacity: 0.6;
+  }
+  
+  /* Manage Subscription Button */
+  #manage-subscription-btn {
+    display: none;
+    background: none;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    margin-left: 10px;
+  }
+  #manage-subscription-btn:hover {
+    background: var(--bg-secondary);
+    border-color: var(--text-secondary);
+  }
+  
+  /* Account Modal */
+  #account-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2001;
+    justify-content: center;
+    align-items: center;
+  }
+  #account-modal.show { display: flex; }
+  
+  .account-modal-content {
+    background: var(--bg-primary);
+    border-radius: var(--radius);
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+  }
+  .account-modal-content h3 {
+    margin: 0 0 20px 0;
+    color: var(--text-primary);
+  }
+  .account-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .account-info-row:last-of-type {
+    border-bottom: none;
+  }
+  .account-info-label {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .account-info-value {
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .account-info-value.status-trial {
+    color: var(--accent-primary);
+  }
+  .account-info-value.status-active {
+    color: var(--accent-primary);
+  }
+  .account-info-value.status-pastdue {
+    color: var(--accent-danger);
+  }
+  .account-info-value.status-cancelled {
+    color: var(--text-muted);
+  }
+  .account-modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .account-modal-buttons button {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 13px;
+  }
+  .account-modal-buttons .primary-btn {
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+  }
+  .account-modal-buttons .secondary-btn {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  
+  /* Account Settings Section */
+  .account-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+  .account-settings-section h4 {
+    margin: 0 0 15px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+  .account-setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+  }
+  .account-setting-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+  .account-setting-row select {
+    font-family: var(--font-main);
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-radius: var(--radius);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  /* Toggle switch */
+  .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+  }
+  .toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--border);
+    border-radius: 24px;
+    transition: 0.3s;
+  }
+  .toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+  .toggle-switch input:checked + .toggle-slider {
+    background: var(--accent-primary);
+  }
+  .toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(20px);
+  }
+  
+  #account-btn {
+    background: none;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    margin-left: 10px;
+  }
+  #account-btn:hover {
+    background: var(--bg-secondary);
+    border-color: var(--text-secondary);
+  }
+  
+  /* Read-only mode indicator */
+  body.read-only-mode #addForm {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  body.read-only-mode .task {
+    cursor: default;
+  }
+  body.read-only-mode .task input[type="checkbox"],
+  body.read-only-mode .task-title,
+  body.read-only-mode .task-buttons,
+  body.read-only-mode .assignee-select {
+    pointer-events: none;
+  }
+  body.read-only-mode .calendar-day input {
+    pointer-events: none;
+  }
+<style>
+  /* PWYW tip jar + weekly nudge */
+  #tip-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:2100; justify-content:center; align-items:center; padding:20px; }
+  #tip-modal.show { display:flex; }
+  .tip-card { background:var(--bg-primary); border:1px solid var(--border); border-radius:var(--radius); width:100%; max-width:430px; padding:30px; }
+  .tip-card h3 { margin:0 0 16px; font-size:14px; border-bottom:1px solid var(--border); padding-bottom:15px; }
+  .tip-amts { display:flex; gap:10px; margin-bottom:14px; }
+  .tip-amt { flex:1; font-family:var(--font-mono); font-size:16px; padding:14px 0; cursor:pointer; background:var(--bg-card); color:var(--text-secondary); border:1px solid var(--border); border-radius:var(--radius); transition:all var(--transition); }
+  .tip-amt:hover { border-color:var(--accent-primary); }
+  .tip-amt.selected { background:var(--accent-primary); color:var(--bg-primary); border-color:var(--accent-primary); }
+  .tip-custom-wrap { display:flex; align-items:center; gap:10px; border:1px solid var(--border); background:var(--bg-card); padding:0 14px; margin-bottom:8px; }
+  .tip-custom-wrap input { font-family:var(--font-mono); flex:1; border:none; outline:none; background:transparent; color:var(--text-primary); font-size:16px; padding:12px 0; }
+  #tip-nudge { display:none; position:fixed; bottom:24px; right:24px; width:340px; max-width:calc(100vw - 48px); background:var(--bg-primary); border:1px solid var(--border); border-left:3px solid var(--accent-urgent); border-radius:var(--radius); padding:18px 20px; z-index:1800; box-shadow:var(--shadow); }
+  #tip-nudge.show { display:block; }
+</style>
+</head>
+<body>
+
+<!-- Welcome Screen (new users) -->
+<div id="welcome-screen">
+  <div class="welcome-content">
+    <div style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-urgent); margin-bottom: 24px;">Choresight</div>
+    <h2>Welcome.</h2>
+    <p>The whole app is yours — free. No trial clock, no credit card. Choresight is a tool for noticing the invisible work happening all around you.</p>
+
+    <ul class="feature-list">
+      <li>Teach yourself to see the invisible labor happening all around you</li>
+      <li>Track loops that repeat on any schedule — days, weeks, months</li>
+      <li>Share with your household so the mental load is visible</li>
+      <li>See what's due to think about, at a glance</li>
+    </ul>
+
+    <button onclick="getStartedFree(this)" style="font-family: var(--font-main); background: var(--accent-primary); color: var(--bg-primary); border: 1px solid var(--accent-primary); padding: 16px 48px; font-size: 14px; cursor: pointer; letter-spacing: 0.12em; text-transform: uppercase; border-radius: var(--radius);">Get started</button>
+
+    <p style="font-size: 13px; color: var(--text-muted); font-style: italic; margin-top: 24px;">Free to use, always. If it earns its keep, you can leave a tip any time from inside the app — never required.</p>
+  </div>
+</div>
+
+<!-- Trial Banner -->
+<div id="trial-banner">
+  <span id="trial-days-text">14 days left in your trial</span>
+  <a href="#" onclick="return false;">Manage</a>
+</div>
+
+<!-- Pending Invites Banner -->
+<div id="pending-invites-banner">
+  <span id="pending-invites-text">You have pending invites</span>
+  <button onclick="showPendingInvites()">View Invites</button>
+</div>
+
+<!-- Past Due Banner -->
+<div id="pastdue-banner">
+  <span>Payment failed. Please update your payment method.</span>
+  <button onclick="openTipModal()">Support</button>
+</div>
+
+<!-- Onboarding - Task Templates -->
+<div id="onboarding-screen">
+  <div class="onboarding-content">
+    <h2>Choose Categories to Get Started</h2>
+    <p>Select categories that fit your life. We'll add suggested loops that you can customize, remove, or add to later.</p>
+    
+    <div class="template-categories" id="template-categories">
+      <div class="template-category" data-category="household" onclick="toggleTemplateCategory(this)">
+        <h4>Household <span class="checkmark">✓</span></h4>
+        <p>12 loops: cleaning, laundry, trash, etc.</p>
+      </div>
+      <div class="template-category" data-category="kitchen" onclick="toggleTemplateCategory(this)">
+        <h4>Kitchen <span class="checkmark">✓</span></h4>
+        <p>7 loops: dishes, stove, fridge, etc.</p>
+      </div>
+      <div class="template-category" data-category="pets" onclick="toggleTemplateCategory(this)">
+        <h4>Pet Care <span class="checkmark">✓</span></h4>
+        <p>7 loops: feeding, walking, grooming</p>
+      </div>
+      <div class="template-category" data-category="kids" onclick="toggleTemplateCategory(this)">
+        <h4>Kids & Family <span class="checkmark">✓</span></h4>
+        <p>7 loops: lunches, homework, laundry</p>
+      </div>
+      <div class="template-category" data-category="yard" onclick="toggleTemplateCategory(this)">
+        <h4>Yard & Outdoor <span class="checkmark">✓</span></h4>
+        <p>6 loops: lawn, garden, gutters</p>
+      </div>
+      <div class="template-category" data-category="car" onclick="toggleTemplateCategory(this)">
+        <h4>Vehicle <span class="checkmark">✓</span></h4>
+        <p>5 loops: tires, oil, cleaning</p>
+      </div>
+      <div class="template-category" data-category="selfcare" onclick="toggleTemplateCategory(this)">
+        <h4>Self Care <span class="checkmark">✓</span></h4>
+        <p>6 loops: exercise, vitamins, budget</p>
+      </div>
+      <div class="template-category" data-category="roommates" onclick="toggleTemplateCategory(this)">
+        <h4>Roommate Duties <span class="checkmark">✓</span></h4>
+        <p>6 loops: shared spaces, utilities</p>
+      </div>
+      <div class="template-category" data-category="classroom" onclick="toggleTemplateCategory(this)">
+        <h4>Classroom <span class="checkmark">✓</span></h4>
+        <p>8 loops: grading, planning, parents</p>
+      </div>
+      <div class="template-category" data-category="maintenance" onclick="toggleTemplateCategory(this)">
+        <h4>Home Maintenance <span class="checkmark">✓</span></h4>
+        <p>12 loops: smoke alarms, filters, dryer vent</p>
+      </div>
+      <div class="template-category" data-category="relationships" onclick="toggleTemplateCategory(this)">
+        <h4>Relationships <span class="checkmark">✓</span></h4>
+        <p>12 loops: date night, call mom, gratitude</p>
+      </div>
+    </div>
+    
+    <div class="onboarding-actions">
+      <button class="secondary-btn" onclick="skipOnboarding()">Start Empty</button>
+      <button class="primary-btn" onclick="completeOnboarding()">Add Selected Loops</button>
+    </div>
+  </div>
+</div>
+
+<!-- Invite Modal -->
+<div id="invite-modal">
+  <div class="invite-modal-content">
+    <h3>Invite Team Member</h3>
+    <input type="email" id="invite-email-input" placeholder="Email address" />
+    <p class="cost-note">Additional members cost $1/month each.</p>
+    <div class="modal-buttons">
+      <button class="secondary-btn" onclick="closeInviteModal()">Cancel</button>
+      <button class="primary-btn" onclick="sendInvite()">Send Invite</button>
+    </div>
+    
+    <div class="team-members" id="team-members-list">
+      <h4>Current Members</h4>
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Pending Invites Modal -->
+<div id="pending-invites-modal" class="modal-overlay">
+  <div class="modal">
+    <h3>Pending Invites</h3>
+    <div id="pending-invites-list">
+      <!-- Populated by JS -->
+    </div>
+    <div class="modal-buttons">
+      <button class="cancel-btn" onclick="closePendingInvitesModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Templates Modal -->
+<div id="templates-modal" class="modal-overlay">
+  <div class="modal templates-modal">
+    <h3>Suggested Loops</h3>
+    <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">Select a category to see suggested loops you can add.</p>
+    
+    <div id="modal-template-categories" class="template-categories">
+      <!-- Populated by JS -->
+    </div>
+    
+    <div id="template-loops" class="template-loops" style="display: none;">
+      <button class="back-btn" onclick="showTemplateCategories()">← Back to categories</button>
+      <h4 id="template-category-name"></h4>
+      <div id="template-loops-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+    
+    <div class="modal-buttons">
+      <button class="cancel-btn" onclick="closeTemplatesModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Soft Paywall -->
+<div id="soft-paywall">
+  <h3>Your trial has ended</h3>
+  <p>Subscribe to continue adding and completing loops.</p>
+  <button onclick="showPricingOptions()">Choose a Plan</button>
+</div>
+
+<!-- Help Modal -->
+<div id="help-modal" class="modal-overlay">
+  <div class="modal help-modal">
+    <h3>Help & Resources</h3>
+    
+    <div class="help-options">
+      <a href="/guide/" class="help-option" target="_blank">
+        <div class="help-option-icon">📖</div>
+        <div class="help-option-content">
+          <h4>Getting Started Guide</h4>
+          <p>Brain dumps, daily check-ins, and the mindset shift</p>
+        </div>
+      </a>
+      
+      <a href="/manual/" class="help-option" target="_blank">
+        <div class="help-option-icon">📋</div>
+        <div class="help-option-content">
+          <h4>Manual</h4>
+          <p>Every button, feature, and setting explained</p>
+        </div>
+      </a>
+      
+      <a href="/help/" class="help-option" target="_blank">
+        <div class="help-option-icon">💡</div>
+        <div class="help-option-content">
+          <h4>Why Choresight Exists</h4>
+          <p>The philosophy behind loops and noticing</p>
+        </div>
+      </a>
+      
+      <div class="help-option" onclick="openContactForm()">
+        <div class="help-option-icon">✉️</div>
+        <div class="help-option-content">
+          <h4>Ask a Question</h4>
+          <p>Send a message directly to us</p>
+        </div>
+      </div>
+    </div>
+    
+    <div id="contact-form" class="contact-form" style="display: none;">
+      <h4>Send us a message</h4>
+      <textarea id="contact-message" placeholder="What's on your mind?" rows="4"></textarea>
+      <div class="contact-actions">
+        <button class="secondary-btn" onclick="closeContactForm()">Back</button>
+        <button class="primary-btn" onclick="sendContactMessage()">Send</button>
+      </div>
+      <p id="contact-status" class="contact-status"></p>
+    </div>
+    
+    <div class="modal-buttons">
+      <button class="cancel-btn" onclick="closeHelpModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Calendar Warning Modal -->
+<div id="calendar-warning-modal" class="modal-overlay">
+  <div class="modal warning-modal">
+    <h3>Hidden Scheduled Loops</h3>
+    <p>You have loops scheduled on specific days of the week. These loops still exist but won't be visible while the weekly calendar is turned off.</p>
+    <p>You can turn the calendar back on anytime in Account → Settings.</p>
+    <label class="warning-checkbox">
+      <input type="checkbox" id="calendar-warning-dismiss">
+      Don't warn me about this again
+    </label>
+    <div class="warning-buttons">
+      <button class="cancel-btn" onclick="cancelCalendarToggle()">Keep Calendar On</button>
+      <button class="confirm-btn" onclick="confirmCalendarToggle()">Turn Off Anyway</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hard Paywall -->
+<div id="hard-paywall">
+  <div class="paywall-content">
+    <h2>Subscribe to Continue</h2>
+    <p>Your free trial has ended. Choose a plan to keep using the app.</p>
+    
+    <div class="pricing-cards">
+      <div class="pricing-card" onclick="startCheckout('weekly')">
+        <div class="period">Weekly</div>
+        <div class="price">$2<span>/week</span></div>
+      </div>
+      <div class="pricing-card" onclick="startCheckout('monthly')">
+        <div class="period">Monthly</div>
+        <div class="price">$6<span>/month</span></div>
+      </div>
+      <div class="pricing-card popular" onclick="startCheckout('yearly')">
+        <div class="period">Yearly</div>
+        <div class="price">$55<span>/year</span></div>
+        <div class="savings">Save 24%</div>
+      </div>
+    </div>
+    
+    <p style="font-size: 12px; color: var(--text-muted); margin-top: 30px;">
+      Questions? Contact support@example.com
+    </p>
+  </div>
+</div>
+
+<!-- Tip Jar Modal (pay-what-you-want donation) -->
+<div id="tip-modal" data-amount="5">
+  <div class="tip-card">
+    <h3>Support Choresight</h3>
+    <p style="font-size:14px; line-height:1.65; color:var(--text-secondary); margin:0 0 22px;">Choresight is free, and it stays that way. If it's made your household run a little smoother, you can chip in whatever feels fair — one time, no subscription.</p>
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:11px;">Pick an amount</div>
+    <div class="tip-amts">
+      <button type="button" class="tip-amt" onclick="selectTipAmount(3, this)">$3</button>
+      <button type="button" class="tip-amt selected" onclick="selectTipAmount(5, this)">$5</button>
+      <button type="button" class="tip-amt" onclick="selectTipAmount(10, this)">$10</button>
+    </div>
+    <div class="tip-custom-wrap">
+      <span style="font-family:var(--font-mono); font-size:16px; color:var(--text-muted);">$</span>
+      <input id="tip-custom" type="number" min="1" step="1" placeholder="Custom" oninput="onTipCustom(this.value)">
+    </div>
+    <div style="font-size:12px; color:var(--text-muted); font-style:italic; margin-bottom:22px;">$1 minimum · $5 is plenty · more if you're feeling generous</div>
+    <button type="button" onclick="submitTip()" style="width:100%; font-family:var(--font-main); font-size:13px; letter-spacing:0.1em; text-transform:uppercase; background:var(--accent-primary); color:var(--bg-primary); border:1px solid var(--accent-primary); padding:16px; cursor:pointer; border-radius:var(--radius); margin-bottom:12px;">Leave a tip&nbsp;&nbsp;→</button>
+    <div style="text-align:center;">
+      <button type="button" onclick="closeTipModal()" style="font-family:var(--font-main); font-size:12px; letter-spacing:0.05em; text-transform:uppercase; background:none; border:none; color:var(--text-muted); cursor:pointer; padding:6px;">Maybe later</button>
+    </div>
+    <p style="text-align:center; font-size:11px; color:var(--text-muted); margin:14px 0 0;">Secure one-time checkout via Stripe.</p>
+  </div>
+</div>
+
+<!-- Weekly Support Nudge -->
+<div id="tip-nudge">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:9px;">
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-urgent);">A small ask</div>
+    <button type="button" onclick="dismissNudge()" style="background:none; border:none; color:var(--text-muted); font-size:18px; line-height:1; cursor:pointer; padding:0;">×</button>
+  </div>
+  <p style="font-size:14px; line-height:1.6; color:var(--text-secondary); margin:0 0 14px;">Choresight is free — and stays free. If it's been earning its keep, a one-time tip helps keep it alive.</p>
+  <div style="display:flex; gap:18px; align-items:center;">
+    <button type="button" onclick="openTipModal()" style="font-family:var(--font-main); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; background:var(--accent-primary); color:var(--bg-primary); border:1px solid var(--accent-primary); padding:10px 20px; cursor:pointer; border-radius:var(--radius);">Leave a tip</button>
+    <button type="button" onclick="dismissNudge()" style="font-family:var(--font-main); font-size:12px; letter-spacing:0.05em; text-transform:uppercase; background:none; border:none; color:var(--text-muted); cursor:pointer; padding:6px 0;">Not now</button>
+  </div>
+</div>
+
+<div id="top-bar">
+  <div class="top-bar-left">
+    <h1 id="app-title">The Work</h1>
+  </div>
+  <div class="top-bar-right" id="user-controls" style="display: none;">
+    <button id="account-btn" onclick="openAccountModal()"><span id="user-email"></span></button>
+    <button id="support-link" onclick="openTipModal()">Support</button>
+    <button onclick="signOutUser()" id="signout-btn">Sign Out</button>
+    <button id="help-link" onclick="openHelpModal()">Help</button>
+  </div>
+</div>
+
+<div id="auth-container">
+  <button onclick="signInWithGoogle()">Enter</button>
+</div>
+
+<!-- Account Modal -->
+<div id="account-modal">
+  <div class="account-modal-content">
+    <h3>Account</h3>
+    <div class="account-info-row">
+      <span class="account-info-label">Email</span>
+      <span class="account-info-value" id="account-email">—</span>
+    </div>
+    <div class="account-info-row">
+      <span class="account-info-label">Plan</span>
+      <span class="account-info-value" id="account-plan">—</span>
+    </div>
+    <div class="account-info-row">
+      <span class="account-info-label">Status</span>
+      <span class="account-info-value" id="account-status">—</span>
+    </div>
+    <div class="account-info-row" id="account-trial-row" style="display:none;">
+      <span class="account-info-label">Trial ends</span>
+      <span class="account-info-value" id="account-trial-end">—</span>
+    </div>
+    <div class="account-info-row" id="account-next-billing-row" style="display:none;">
+      <span class="account-info-label">Next billing</span>
+      <span class="account-info-value" id="account-next-billing">—</span>
+    </div>
+    <div class="account-info-row" id="account-cancels-row" style="display:none;">
+      <span class="account-info-label">Access until</span>
+      <span class="account-info-value" id="account-cancels-at">—</span>
+    </div>
+    <div class="account-info-row">
+      <span class="account-info-label">Team members</span>
+      <span class="account-info-value" id="account-members">—</span>
+    </div>
+    
+    <hr class="account-divider">
+    
+    <div class="account-settings-section">
+      <h4>Settings</h4>
+      
+      <div class="account-setting-row">
+        <span class="account-setting-label">Weekly calendar</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="calendar-toggle" onchange="toggleFeature('calendar', this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      
+      <div class="account-setting-row">
+        <span class="account-setting-label">Snooze</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="snooze-toggle" onchange="toggleFeature('snooze', this.checked)" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      
+      <div class="account-setting-row">
+        <span class="account-setting-label">History</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="history-toggle" onchange="toggleFeature('history', this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      
+      <div class="account-setting-row" id="team-setting-row">
+        <span class="account-setting-label">Team</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="multiuser-toggle" onchange="toggleFeature('multiuser', this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      
+      <div class="account-setting-row">
+        <span class="account-setting-label">Theme</span>
+        <select id="theme-select" onchange="setTheme(this.value)">
+          <option value="hemingway">Hemingway</option>
+          <option value="clean">Clean</option>
+          <option value="fun">Fun (Kids)</option>
+          <option value="roommates">Roommates</option>
+          <option value="teacher">Teacher</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="account-modal-buttons">
+      <button class="secondary-btn" onclick="closeAccountModal()">Close</button>
+      <button id="invite-team-btn" class="secondary-btn" onclick="closeAccountModal(); openInviteModal();">Invite Team</button>
+      <button class="primary-btn" onclick="closeAccountModal(); openTipModal();">Support Choresight</button>
+    </div>
+  </div>
+</div>
+
+<div id="app-content">
+  <!-- Add Form -->
+  <form id="addForm" onsubmit="event.preventDefault(); window.addTask();">
+    <input id="taskName" type="text" placeholder="What needs noticing..." required />
+    <label>Days</label>
+    <input id="intervalDays" type="number" min="0" value="0" />
+    <label>Hours</label>
+    <input id="intervalHours" type="number" min="0" max="23" value="0" />
+    <button type="submit">Add Loop</button>
+    <button type="button" class="secondary-btn" onclick="openTemplatesModal()">Suggested</button>
+  </form>
+
+  <div id="main-grid">
+    <!-- Calendar Row -->
+    <div class="calendar-day" data-day="0" id="cal-sun">
+      <h3>Sunday</h3>
+      <div class="day-tasks" data-day="0"></div>
+    </div>
+    <div class="calendar-day" data-day="1" id="cal-mon">
+      <h3>Monday</h3>
+      <div class="day-tasks" data-day="1"></div>
+    </div>
+    <div class="calendar-day" data-day="2" id="cal-tue">
+      <h3>Tuesday</h3>
+      <div class="day-tasks" data-day="2"></div>
+    </div>
+    <div class="calendar-day" data-day="3" id="cal-wed">
+      <h3>Wednesday</h3>
+      <div class="day-tasks" data-day="3"></div>
+    </div>
+    <div class="calendar-day" data-day="4" id="cal-thu">
+      <h3>Thursday</h3>
+      <div class="day-tasks" data-day="4"></div>
+    </div>
+    <div class="calendar-day" data-day="5" id="cal-fri">
+      <h3>Friday</h3>
+      <div class="day-tasks" data-day="5"></div>
+    </div>
+    <div class="calendar-day" data-day="6" id="cal-sat">
+      <h3>Saturday</h3>
+      <div class="day-tasks" data-day="6"></div>
+    </div>
+    
+    <!-- Task Sections -->
+    <section id="uncategorized-section" data-category="Uncategorized">
+      <h2 id="label-uncategorized">Needs Sorting</h2>
+      <div class="taskList" id="list-Uncategorized"></div>
+    </section>
+    
+    <section id="must-section" data-category="Must">
+      <h2 id="label-must">Must</h2>
+      <div class="taskList" id="list-Must"></div>
+    </section>
+    
+    <section id="should-section" data-category="Should">
+      <h2 id="label-should">Should</h2>
+      <div class="taskList" id="list-Should"></div>
+    </section>
+    
+    <section id="snoozed-section" data-category="Snoozed">
+      <h2 id="label-snoozed">Snoozed</h2>
+      <div class="taskList" id="list-Snoozed"></div>
+    </section>
+    
+    <section id="could-section" data-category="Could">
+      <h2 id="label-could">Could</h2>
+      <div class="taskList" id="list-Could"></div>
+    </section>
+    
+    <section id="completed-section" data-category="Completed">
+      <h2 id="label-completed">Done</h2>
+      <div class="taskList" id="list-Completed"></div>
+    </section>
+    
+    <!-- History Section -->
+    <section id="history-section">
+      <h2 id="label-history">Record</h2>
+      <div class="history-list" id="history-list"></div>
+    </section>
+  </div>
+</div>
+
+<!-- Task Detail Modal -->
+<div class="modal-overlay" id="task-modal">
+  <div class="modal">
+    <h3>Details</h3>
+    <label>Name</label>
+    <input type="text" id="modal-name" />
+    <label>Interval (Days)</label>
+    <input type="number" id="modal-days" min="0" />
+    <label>Interval (Hours)</label>
+    <input type="number" id="modal-hours" min="0" max="23" />
+    <div id="modal-countdown-section" style="display:none;">
+      <label>Time remaining (hours)</label>
+      <input type="number" id="modal-countdown" min="0" />
+    </div>
+    <div class="info-row" id="modal-created"></div>
+    <div class="info-row" id="modal-creator"></div>
+    <div class="modal-buttons">
+      <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+      <button class="save-btn" onclick="saveModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Theme management
+  const themeLabels = {
+    hemingway: {
+      title: 'The Work',
+      uncategorized: 'Needs Sorting',
+      must: 'Must',
+      should: 'Should',
+      could: 'Could',
+      snoozed: 'Snoozed',
+      completed: 'Done',
+      history: 'Record',
+      enter: 'Enter',
+      leave: 'Sign Out',
+      add: 'Add Loop',
+      placeholder: 'What needs noticing...'
+    },
+    clean: {
+      title: 'Loops',
+      uncategorized: 'Needs Sorting',
+      must: 'Must',
+      should: 'Should',
+      could: 'Could',
+      snoozed: 'Snoozed',
+      completed: 'Done',
+      history: 'Record',
+      enter: 'Enter',
+      leave: 'Sign Out',
+      add: 'Add Loop',
+      placeholder: 'What needs noticing...'
+    },
+    fun: {
+      title: '✨ Chore Champion! ✨',
+      uncategorized: 'Needs Sorting',
+      must: 'Must',
+      should: 'Should',
+      could: 'Could',
+      snoozed: 'Snoozed',
+      completed: 'Done',
+      history: 'Record',
+      enter: 'Enter',
+      leave: 'Sign Out',
+      add: 'Add Loop',
+      placeholder: 'What needs noticing...'
+    },
+    roommates: {
+      title: 'The Crib',
+      uncategorized: 'Needs Sorting',
+      must: 'Must',
+      should: 'Should',
+      could: 'Could',
+      snoozed: 'Snoozed',
+      completed: 'Done',
+      history: 'Record',
+      enter: 'Enter',
+      leave: 'Sign Out',
+      add: 'Add Loop',
+      placeholder: 'What needs noticing...'
+    },
+    teacher: {
+      title: 'Classroom Loops',
+      uncategorized: 'Needs Sorting',
+      must: 'Must',
+      should: 'Should',
+      could: 'Could',
+      snoozed: 'Snoozed',
+      completed: 'Done',
+      history: 'Record',
+      enter: 'Enter',
+      leave: 'Sign Out',
+      add: 'Add Loop',
+      placeholder: 'What needs noticing...'
+    }
+  };
+
+  function setTheme(themeName) {
+    document.documentElement.setAttribute('data-theme', themeName);
+    localStorage.setItem('theme', themeName);
+    document.getElementById('theme-select').value = themeName;
+    
+    // Update labels
+    const labels = themeLabels[themeName];
+    document.getElementById('app-title').textContent = labels.title;
+    document.getElementById('label-uncategorized').textContent = labels.uncategorized;
+    document.getElementById('label-must').textContent = labels.must;
+    document.getElementById('label-should').textContent = labels.should;
+    document.getElementById('label-could').textContent = labels.could;
+    document.getElementById('label-snoozed').textContent = labels.snoozed;
+    document.getElementById('label-completed').textContent = labels.completed;
+    document.getElementById('label-history').textContent = labels.history;
+    document.querySelector('#auth-container button').textContent = labels.enter;
+    document.getElementById('signout-btn').textContent = labels.leave;
+    document.querySelector('#addForm button').textContent = labels.add;
+    document.getElementById('taskName').placeholder = labels.placeholder;
+  }
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem('theme') || 'hemingway';
+  setTheme(savedTheme);
+</script>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+  import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+  import { getFirestore, doc, setDoc, getDoc, getDocs, onSnapshot, deleteDoc, collection, query, orderBy, limit, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCMXU9NSAQY5lebM281_iTSqNvsN4vN3qM",
+    authDomain: "checklist-d8747.firebaseapp.com",
+    projectId: "checklist-d8747",
+    storageBucket: "checklist-d8747.firebasestorage.app",
+    messagingSenderId: "72895818157",
+    appId: "1:72895818157:web:598f1ea008c0d565d6d924"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  // Handle redirect result (for mobile sign-in)
+  getRedirectResult(auth)
+    .then((result) => {
+      if (result) {
+        console.log('Redirect sign-in successful:', result.user.email);
+      }
+    })
+    .catch((error) => {
+      console.error('Redirect sign-in error:', error);
+      // Don't show alert for "no redirect operation" which is normal
+      if (error.code !== 'auth/null-user') {
+        console.log('Auth error code:', error.code);
+      }
+    });
+
+  let tasks = [];
+  let history = [];
+  let teamUsers = [];
+  let multiUserMode = false;
+  let currentWorkspaceId = null;
+  let currentWorkspace = null;
+  let unsubscribeWorkspace = null;
+  let migrationInProgress = false;
+  let migrationComplete = false;
+  let calendarData = { '0': {}, '1': {}, '2': {}, '3': {}, '4': {}, '5': {}, '6': {} };
+  let unsubscribeTasks = null;
+  let unsubscribeCalendar = null;
+  let unsubscribeHistory = null;
+  let unsubscribeUsers = null;
+  let currentUser = null;
+  let editingTaskIndex = null;
+
+  // Subscription helper functions - defined early to avoid reference errors
+  function hideAllSubscriptionScreens() {
+    document.getElementById('welcome-screen')?.classList.remove('show');
+    document.getElementById('trial-banner')?.classList.remove('show');
+    document.getElementById('pastdue-banner')?.classList.remove('show');
+    document.getElementById('soft-paywall')?.classList.remove('show');
+    document.getElementById('hard-paywall')?.classList.remove('show');
+    document.body.classList.remove('read-only-mode');
+    const manageBtn = document.getElementById('manage-subscription-btn');
+    if (manageBtn) manageBtn.style.display = 'none';
+  }
+
+  window.signInWithGoogle = async () => {
+    try {
+      // Try popup first (works on most browsers including mobile)
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      console.error('Popup sign in error:', error);
+      // If popup was blocked or failed, try redirect
+      if (error.code === 'auth/popup-blocked' || 
+          error.code === 'auth/popup-closed-by-user' ||
+          error.code === 'auth/cancelled-popup-request') {
+        console.log('Popup blocked, trying redirect...');
+        try {
+          await signInWithRedirect(auth, provider);
+        } catch (redirectError) {
+          console.error('Redirect sign in error:', redirectError);
+          alert('Sign in failed. Please try again or enable popups for this site.');
+        }
+      } else {
+        alert('Sign in failed: ' + error.message);
+      }
+    }
+  };
+
+  window.signOutUser = async () => {
+    try {
+      await signOut(auth);
+      // Hide all subscription screens on sign out
+      hideAllSubscriptionScreens();
+    } catch (error) {
+      console.error('Sign out error:', error);
+    }
+  };
+
+  // Subscription status tracking
+  let userSubscriptionStatus = null;
+  let unsubscribeUserDoc = null;
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      currentUser = user;
+      document.getElementById('auth-container').style.display = 'none';
+      document.getElementById('user-controls').style.display = 'flex';
+      document.getElementById('user-email').textContent = user.email;
+      
+      // Check if user has a workspace
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      const hasWorkspace = userDoc.exists() && userDoc.data().workspaceId;
+      
+      if (hasWorkspace) {
+        // Existing user with workspace - show app
+        document.getElementById('app-content').style.display = 'block';
+        registerUser(user);
+        subscribeToData();
+        highlightToday();
+        checkSaturdayClear();
+        loadFeatureToggles();
+        checkPendingInvites();
+      } else {
+        // New user without workspace - check for pending invites first
+        await registerUser(user); // Make sure user doc exists with email
+        const hasPendingInvites = await checkPendingInvitesForNewUser();
+        
+        if (hasPendingInvites) {
+          // Show pending invites modal instead of welcome screen
+          document.getElementById('app-content').style.display = 'none';
+          showPendingInvitesForNewUser();
+        } else {
+          // No invites - show welcome screen
+          document.getElementById('app-content').style.display = 'none';
+          showWelcomeScreen();
+        }
+      }
+      
+    } else {
+      currentUser = null;
+      userSubscriptionStatus = null;
+      document.getElementById('auth-container').style.display = 'block';
+      document.getElementById('user-controls').style.display = 'none';
+      document.getElementById('app-content').style.display = 'none';
+      hideAllSubscriptionScreens();
+      if (unsubscribeTasks) unsubscribeTasks();
+      if (unsubscribeCalendar) unsubscribeCalendar();
+      if (unsubscribeHistory) unsubscribeHistory();
+      if (unsubscribeUsers) unsubscribeUsers();
+      if (unsubscribeUserDoc) unsubscribeUserDoc();
+    }
+  });
+
+  // Check user's subscription status
+  async function checkSubscriptionStatus(user) {
+    const userRef = doc(db, 'users', user.uid);
+    
+    // Subscribe to user doc for real-time status updates
+    unsubscribeUserDoc = onSnapshot(userRef, (docSnap) => {
+      // DEVELOPMENT BYPASS - remove this block when Stripe is set up
+      const BYPASS_SUBSCRIPTION = true; // Set to false when ready for payments
+      if (BYPASS_SUBSCRIPTION) {
+        userSubscriptionStatus = 'active';
+        showFullApp();
+        return;
+      }
+      // END BYPASS
+      
+      if (!docSnap.exists()) {
+        // New user - show welcome screen
+        userSubscriptionStatus = 'new';
+        showWelcomeScreen();
+        return;
+      }
+      
+      const userData = docSnap.data();
+      userSubscriptionStatus = userData.subscriptionStatus || 'new';
+      
+      handleSubscriptionStatus(userData);
+      maybeShowNudge(userData);
+    });
+  }
+
+  function handleSubscriptionStatus(userData) {
+    // PWYW rebuild: free access on registration. No trials, no paywalls.
+    hideAllSubscriptionScreens();
+    const status = userData.subscriptionStatus;
+    if (status === 'new' || status === undefined) {
+      // Brand-new user: show the (free) welcome screen. "Get started" enters the app.
+      showWelcomeScreen();
+    } else {
+      // Everyone else (incl. grandfathered trial/active/cancelled/expired): full app.
+      showFullApp();
+    }
+  }
+
+  function showWelcomeScreen() {
+    document.getElementById('app-content').style.display = 'none';
+    document.getElementById('welcome-screen').classList.add('show');
+  }
+
+  function showAppWithTrialBanner(daysLeft) {
+    document.getElementById('app-content').style.display = 'block';
+    document.getElementById('trial-banner').classList.add('show');
+    document.getElementById('trial-days-text').textContent = 
+      daysLeft === 1 ? 'Last day of your trial!' : `${daysLeft} days left in your trial`;
+    document.getElementById('manage-subscription-btn').style.display = 'inline-block';
+    
+    // Initialize app
+    initializeAppState();
+  }
+
+  function showAppWithSoftPaywall(daysLeft) {
+    document.getElementById('app-content').style.display = 'block';
+    document.getElementById('soft-paywall').classList.add('show');
+    document.body.classList.add('read-only-mode');
+    
+    // Initialize app (read-only)
+    initializeAppState();
+  }
+
+  function showAppWithPastDueBanner() {
+    document.getElementById('app-content').style.display = 'block';
+    document.getElementById('pastdue-banner').classList.add('show');
+    document.getElementById('manage-subscription-btn').style.display = 'inline-block';
+    
+    // Initialize app
+    initializeAppState();
+  }
+
+  function showFullApp() {
+    document.getElementById('app-content').style.display = 'block';
+    
+    // Initialize app
+    initializeAppState();
+  }
+
+  function showHardPaywall() {
+    document.getElementById('app-content').style.display = 'none';
+    document.getElementById('hard-paywall').classList.add('show');
+  }
+
+  function showPricingOptions() {
+    document.getElementById('soft-paywall').classList.remove('show');
+    document.getElementById('hard-paywall').classList.add('show');
+  }
+
+  function initializeAppState() {
+    registerUser(currentUser);
+    subscribeToData();
+    highlightToday();
+    checkSaturdayClear();
+    loadFeatureToggles();
+    checkPendingInvites();
+  }
+
+  // Migration: Check for old-style data and migrate to workspace
+  async function checkAndMigrateOldData() {
+    // Prevent multiple migrations
+    if (migrationInProgress || migrationComplete) {
+      return;
+    }
+    migrationInProgress = true;
+    
+    // First check if this user already has a workspace (already migrated)
+    const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
+    
+    if (userDoc.exists() && userDoc.data().workspaceId) {
+      currentWorkspaceId = userDoc.data().workspaceId;
+      migrationInProgress = false;
+      migrationComplete = true;
+      return;
+    }
+    
+    // Check if there are tasks in the old location
+    const oldTasksQuery = query(collection(db, 'tasks'));
+    const oldTasksSnapshot = await getDocs(oldTasksQuery);
+    
+    if (oldTasksSnapshot.empty) {
+      migrationInProgress = false;
+      return;
+    }
+    
+    console.log(`Found ${oldTasksSnapshot.size} old tasks, starting migration...`);
+    
+    // Create a new workspace for this user
+    const workspaceId = 'workspace_' + currentUser.uid;
+    const workspaceRef = doc(db, 'workspaces', workspaceId);
+    
+    // Update user with workspace ID FIRST (before copying data)
+    await setDoc(doc(db, 'users', currentUser.uid), {
+      workspaceId: workspaceId,
+      role: 'owner',
+      migratedAt: Date.now(),
+    }, { merge: true });
+    console.log('Set workspaceId on user doc');
+    
+    // Verify it was saved
+    const verifyDoc = await getDoc(doc(db, 'users', currentUser.uid));
+    console.log('Verified workspaceId:', verifyDoc.data().workspaceId);
+    
+    await setDoc(workspaceRef, {
+      ownerId: currentUser.uid,
+      ownerEmail: currentUser.email,
+      members: [currentUser.uid],
+      memberEmails: [currentUser.email],
+      memberCount: 1,
+      subscriptionStatus: 'active', // Grandfather existing users
+      onboardingComplete: true,
+      migratedFrom: 'legacy',
+      migratedAt: Date.now(),
+      createdAt: Date.now(),
+    });
+    
+    // Copy tasks to the new workspace
+    for (const taskDoc of oldTasksSnapshot.docs) {
+      const taskData = taskDoc.data();
+      await setDoc(doc(db, 'workspaces', workspaceId, 'tasks', taskDoc.id), taskData);
+    }
+    console.log('Migrated tasks');
+    
+    // Copy calendar data
+    const oldCalendarDoc = await getDoc(doc(db, 'shared', 'calendar'));
+    if (oldCalendarDoc.exists()) {
+      await setDoc(doc(db, 'workspaces', workspaceId, 'settings', 'calendar'), oldCalendarDoc.data());
+      console.log('Migrated calendar');
+    }
+    
+    // Copy history
+    const oldHistoryQuery = query(collection(db, 'history'), orderBy('timestamp', 'desc'), limit(100));
+    const oldHistorySnapshot = await getDocs(oldHistoryQuery);
+    for (const historyDoc of oldHistorySnapshot.docs) {
+      await setDoc(doc(db, 'workspaces', workspaceId, 'history', historyDoc.id), historyDoc.data());
+    }
+    console.log('Migrated history');
+    
+    console.log('Migration complete! Workspace ID:', workspaceId);
+    
+    migrationInProgress = false;
+    migrationComplete = true;
+    currentWorkspaceId = workspaceId;
+    
+    // Don't reload - the onSnapshot will pick up the change
+  }
+
+  // Task Templates
+  const taskTemplates = {
+    household: [
+      { name: "Clean bathroom", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Vacuum floors", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Mop floors", intervalDays: 14, intervalHours: 0, category: "Should" },
+      { name: "Clean kitchen surfaces", intervalDays: 3, intervalHours: 0, category: "Must" },
+      { name: "Take out trash", intervalDays: 3, intervalHours: 0, category: "Must" },
+      { name: "Take out recycling", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Do laundry", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Change bed sheets", intervalDays: 14, intervalHours: 0, category: "Should" },
+      { name: "Clean refrigerator", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Dust surfaces", intervalDays: 14, intervalHours: 0, category: "Could" },
+      { name: "Clean windows", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Water plants", intervalDays: 3, intervalHours: 0, category: "Should" },
+    ],
+    kitchen: [
+      { name: "Wash dishes", intervalDays: 1, intervalHours: 0, category: "Must" },
+      { name: "Wipe down stove", intervalDays: 3, intervalHours: 0, category: "Should" },
+      { name: "Clean microwave", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Empty dishwasher", intervalDays: 1, intervalHours: 0, category: "Must" },
+      { name: "Clean coffee maker", intervalDays: 14, intervalHours: 0, category: "Could" },
+      { name: "Organize pantry", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Check expiration dates", intervalDays: 30, intervalHours: 0, category: "Should" },
+    ],
+    pets: [
+      { name: "Feed pets", intervalDays: 0, intervalHours: 12, category: "Must" },
+      { name: "Walk dog", intervalDays: 1, intervalHours: 0, category: "Must" },
+      { name: "Clean litter box", intervalDays: 2, intervalHours: 0, category: "Must" },
+      { name: "Brush pet", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Refill water bowl", intervalDays: 1, intervalHours: 0, category: "Must" },
+      { name: "Clean pet bedding", intervalDays: 14, intervalHours: 0, category: "Should" },
+      { name: "Pet medication", intervalDays: 1, intervalHours: 0, category: "Must" },
+    ],
+    kids: [
+      { name: "Pack school lunches", intervalDays: 1, intervalHours: 0, category: "Must" },
+      { name: "Check backpacks", intervalDays: 1, intervalHours: 0, category: "Should" },
+      { name: "Homework check-in", intervalDays: 1, intervalHours: 0, category: "Should" },
+      { name: "Clean kids' rooms", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Wash kids' laundry", intervalDays: 4, intervalHours: 0, category: "Should" },
+      { name: "Rotate toys", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Update school calendar", intervalDays: 7, intervalHours: 0, category: "Should" },
+    ],
+    yard: [
+      { name: "Mow lawn", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Water garden", intervalDays: 2, intervalHours: 0, category: "Should" },
+      { name: "Pull weeds", intervalDays: 14, intervalHours: 0, category: "Could" },
+      { name: "Trim hedges", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Clean gutters", intervalDays: 90, intervalHours: 0, category: "Could" },
+      { name: "Check outdoor lights", intervalDays: 30, intervalHours: 0, category: "Could" },
+    ],
+    car: [
+      { name: "Check tire pressure", intervalDays: 30, intervalHours: 0, category: "Should" },
+      { name: "Wash car", intervalDays: 14, intervalHours: 0, category: "Could" },
+      { name: "Clean car interior", intervalDays: 14, intervalHours: 0, category: "Could" },
+      { name: "Check oil level", intervalDays: 30, intervalHours: 0, category: "Should" },
+      { name: "Fill windshield fluid", intervalDays: 30, intervalHours: 0, category: "Could" },
+    ],
+    selfcare: [
+      { name: "Exercise", intervalDays: 2, intervalHours: 0, category: "Should" },
+      { name: "Meditate", intervalDays: 1, intervalHours: 0, category: "Could" },
+      { name: "Take vitamins", intervalDays: 1, intervalHours: 0, category: "Should" },
+      { name: "Schedule haircut", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Review budget", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Call family/friends", intervalDays: 7, intervalHours: 0, category: "Should" },
+    ],
+    roommates: [
+      { name: "Clean common areas", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Buy household supplies", intervalDays: 14, intervalHours: 0, category: "Should" },
+      { name: "Pay utilities", intervalDays: 30, intervalHours: 0, category: "Must" },
+      { name: "Take out trash (rotating)", intervalDays: 7, intervalHours: 0, category: "Must" },
+      { name: "Clean shared bathroom", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Quiet hours check-in", intervalDays: 30, intervalHours: 0, category: "Could" },
+    ],
+    classroom: [
+      { name: "Grade assignments", intervalDays: 3, intervalHours: 0, category: "Must" },
+      { name: "Update gradebook", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Prepare lesson plans", intervalDays: 7, intervalHours: 0, category: "Must" },
+      { name: "Contact parents", intervalDays: 14, intervalHours: 0, category: "Should" },
+      { name: "Organize classroom", intervalDays: 7, intervalHours: 0, category: "Could" },
+      { name: "Review student progress", intervalDays: 14, intervalHours: 0, category: "Should" },
+      { name: "Order supplies", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Update bulletin board", intervalDays: 30, intervalHours: 0, category: "Could" },
+    ],
+    maintenance: [
+      { name: "Test smoke detectors", intervalDays: 30, intervalHours: 0, category: "Should" },
+      { name: "Replace smoke detector batteries", intervalDays: 180, intervalHours: 0, category: "Could" },
+      { name: "Check fire extinguisher", intervalDays: 180, intervalHours: 0, category: "Could" },
+      { name: "Replace HVAC filter", intervalDays: 90, intervalHours: 0, category: "Should" },
+      { name: "Clean dryer vent", intervalDays: 180, intervalHours: 0, category: "Should" },
+      { name: "Clean dishwasher filter", intervalDays: 30, intervalHours: 0, category: "Should" },
+      { name: "Flush water heater", intervalDays: 365, intervalHours: 0, category: "Could" },
+      { name: "Clean range hood filter", intervalDays: 90, intervalHours: 0, category: "Could" },
+      { name: "Check caulking/grout", intervalDays: 180, intervalHours: 0, category: "Could" },
+      { name: "Test garage door safety", intervalDays: 90, intervalHours: 0, category: "Could" },
+      { name: "Clean garbage disposal", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Inspect weather stripping", intervalDays: 180, intervalHours: 0, category: "Could" },
+    ],
+    relationships: [
+      { name: "Schedule date night", intervalDays: 14, intervalHours: 0, category: "Should" },
+      { name: "Write a note of gratitude", intervalDays: 7, intervalHours: 0, category: "Could" },
+      { name: "Contact an old friend", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Buy flowers", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Call mom", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Call dad", intervalDays: 7, intervalHours: 0, category: "Should" },
+      { name: "Check in with siblings", intervalDays: 14, intervalHours: 0, category: "Should" },
+      { name: "Plan a friend hangout", intervalDays: 30, intervalHours: 0, category: "Could" },
+      { name: "Send a thinking-of-you text", intervalDays: 7, intervalHours: 0, category: "Could" },
+      { name: "Remember important dates", intervalDays: 30, intervalHours: 0, category: "Should" },
+      { name: "Ask partner about their day", intervalDays: 1, intervalHours: 0, category: "Should" },
+      { name: "Do something kind unprompted", intervalDays: 3, intervalHours: 0, category: "Could" },
+    ]
+  };
+
+  let selectedTemplateCategories = [];
+
+  window.toggleTemplateCategory = (element) => {
+    const category = element.dataset.category;
+    element.classList.toggle('selected');
+    
+    if (element.classList.contains('selected')) {
+      selectedTemplateCategories.push(category);
+    } else {
+      selectedTemplateCategories = selectedTemplateCategories.filter(c => c !== category);
+    }
+  };
+
+  window.skipOnboarding = async () => {
+    document.getElementById('onboarding-screen').classList.remove('show');
+    await markOnboardingComplete();
+    showFullApp();
+  };
+
+  window.completeOnboarding = async () => {
+    if (!currentWorkspaceId) {
+      alert('Please wait for your workspace to be created.');
+      return;
+    }
+
+    // Add tasks from selected categories
+    for (const category of selectedTemplateCategories) {
+      const templates = taskTemplates[category] || [];
+      for (const template of templates) {
+        const taskId = 'task_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        const intervalMs = (template.intervalDays * 24 * 60 * 60 * 1000) + (template.intervalHours * 60 * 60 * 1000);
+        
+        await saveTask({
+          id: taskId,
+          name: template.name,
+          intervalMs: intervalMs,
+          checked: false,
+          category: template.category,
+          createdAt: Date.now(),
+          createdBy: currentUser.email
+        });
+      }
+    }
+
+    document.getElementById('onboarding-screen').classList.remove('show');
+    await markOnboardingComplete();
+    showFullApp();
+  };
+
+  async function markOnboardingComplete() {
+    if (!currentWorkspaceId) return;
+    try {
+      await setDoc(doc(db, 'workspaces', currentWorkspaceId), {
+        onboardingComplete: true
+      }, { merge: true });
+    } catch (error) {
+      console.error('Error marking onboarding complete:', error);
+    }
+  }
+
+  function showOnboarding() {
+    document.getElementById('onboarding-screen').classList.add('show');
+  }
+
+  // Invite System
+  window.openInviteModal = () => {
+    document.getElementById('invite-modal').classList.add('show');
+    renderTeamMembers();
+  };
+
+  window.closeInviteModal = () => {
+    document.getElementById('invite-modal').classList.remove('show');
+    document.getElementById('invite-email-input').value = '';
+  };
+
+  // Templates Modal
+  const categoryNames = {
+    household: 'Household',
+    kitchen: 'Kitchen',
+    pets: 'Pet Care',
+    kids: 'Kids & Family',
+    yard: 'Yard & Outdoor',
+    car: 'Vehicle',
+    selfcare: 'Self Care',
+    roommates: 'Roommate Duties',
+    classroom: 'Classroom (Teachers)',
+    maintenance: 'Home Maintenance',
+    relationships: 'Relationships'
+  };
+
+  window.openTemplatesModal = () => {
+    const modal = document.getElementById('templates-modal');
+    modal.classList.add('show');
+    showTemplateCategories();
+  };
+
+  window.closeTemplatesModal = () => {
+    document.getElementById('templates-modal').classList.remove('show');
+  };
+
+  window.showTemplateCategories = () => {
+    document.getElementById('modal-template-categories').style.display = 'grid';
+    document.getElementById('template-loops').style.display = 'none';
+    
+    const container = document.getElementById('modal-template-categories');
+    container.innerHTML = '';
+    
+    for (const key of Object.keys(taskTemplates)) {
+      const btn = document.createElement('button');
+      btn.className = 'template-category-btn';
+      btn.textContent = categoryNames[key] || key;
+      btn.onclick = () => showTemplateLoops(key);
+      container.appendChild(btn);
+    }
+  };
+
+  window.showTemplateLoops = async (categoryKey) => {
+    document.getElementById('modal-template-categories').style.display = 'none';
+    document.getElementById('template-loops').style.display = 'block';
+    
+    const templates = taskTemplates[categoryKey] || [];
+    document.getElementById('template-category-name').textContent = categoryNames[categoryKey] || categoryKey;
+    
+    const container = document.getElementById('template-loops-list');
+    container.innerHTML = '';
+    
+    // Get existing task names to check for duplicates
+    const existingNames = tasks.map(t => t.name.toLowerCase());
+    
+    for (const template of templates) {
+      const div = document.createElement('div');
+      div.className = 'template-loop-item';
+      const alreadyExists = existingNames.includes(template.name.toLowerCase());
+      if (alreadyExists) div.classList.add('added');
+      
+      // Format interval
+      let intervalText = '';
+      if (template.intervalDays >= 365) {
+        intervalText = `Every ${Math.round(template.intervalDays / 365)} year${template.intervalDays >= 730 ? 's' : ''}`;
+      } else if (template.intervalDays >= 30) {
+        intervalText = `Every ${Math.round(template.intervalDays / 30)} month${template.intervalDays >= 60 ? 's' : ''}`;
+      } else if (template.intervalDays >= 7) {
+        intervalText = `Every ${Math.round(template.intervalDays / 7)} week${template.intervalDays >= 14 ? 's' : ''}`;
+      } else if (template.intervalDays > 0) {
+        intervalText = `Every ${template.intervalDays} day${template.intervalDays > 1 ? 's' : ''}`;
+      } else if (template.intervalHours > 0) {
+        intervalText = `Every ${template.intervalHours} hour${template.intervalHours > 1 ? 's' : ''}`;
+      }
+      
+      div.innerHTML = `
+        <div class="loop-info">
+          <div>${template.name}</div>
+          <div class="loop-interval">${intervalText}</div>
+        </div>
+        <button class="add-loop-btn" ${alreadyExists ? 'disabled' : ''}>${alreadyExists ? 'Added' : 'Add'}</button>
+      `;
+      
+      if (!alreadyExists) {
+        div.querySelector('.add-loop-btn').onclick = async () => {
+          await addTemplateLoop(template);
+          div.classList.add('added');
+          div.querySelector('.add-loop-btn').textContent = 'Added';
+          div.querySelector('.add-loop-btn').disabled = true;
+        };
+      }
+      
+      container.appendChild(div);
+    }
+  };
+
+  async function addTemplateLoop(template) {
+    const now = Date.now();
+    const intervalMs = (template.intervalDays * 24 * 60 * 60 * 1000) + (template.intervalHours * 60 * 60 * 1000);
+    
+    const newTask = {
+      name: template.name,
+      intervalDays: template.intervalDays,
+      intervalHours: template.intervalHours || 0,
+      category: template.category || 'Should',
+      lastCompleted: now - intervalMs, // Make it due now
+      snoozeCount: 0,
+      createdAt: now,
+    };
+    
+    if (currentWorkspaceId) {
+      const docRef = await addDoc(collection(db, 'workspaces', currentWorkspaceId, 'tasks'), newTask);
+      tasks.push({ id: docRef.id, ...newTask });
+    }
+    
+    renderTasks();
+  }
+
+  // Help Modal
+  window.openHelpModal = () => {
+    document.getElementById('help-modal').classList.add('show');
+    document.getElementById('contact-form').style.display = 'none';
+    document.querySelector('.help-options').style.display = 'flex';
+  };
+
+  window.closeHelpModal = () => {
+    document.getElementById('help-modal').classList.remove('show');
+  };
+
+  window.openContactForm = () => {
+    document.querySelector('.help-options').style.display = 'none';
+    document.getElementById('contact-form').style.display = 'block';
+    document.getElementById('contact-message').value = '';
+    document.getElementById('contact-status').textContent = '';
+  };
+
+  window.closeContactForm = () => {
+    document.getElementById('contact-form').style.display = 'none';
+    document.querySelector('.help-options').style.display = 'flex';
+  };
+
+  window.sendContactMessage = async () => {
+    const message = document.getElementById('contact-message').value.trim();
+    const statusEl = document.getElementById('contact-status');
+    
+    if (!message) {
+      statusEl.textContent = 'Please enter a message.';
+      statusEl.className = 'contact-status error';
+      return;
+    }
+    
+    statusEl.textContent = 'Sending...';
+    statusEl.className = 'contact-status';
+    
+    try {
+      // Send via mailto for now (you can replace with a backend endpoint)
+      const userEmail = currentUser?.email || 'Unknown user';
+      const subject = encodeURIComponent('Choresight Help Request');
+      const body = encodeURIComponent(`From: ${userEmail}\n\n${message}`);
+      window.location.href = `mailto:hello@choresight.com?subject=${subject}&body=${body}`;
+      
+      statusEl.textContent = 'Opening your email client...';
+      statusEl.className = 'contact-status success';
+      
+      setTimeout(() => {
+        closeContactForm();
+      }, 2000);
+    } catch (error) {
+      statusEl.textContent = 'Something went wrong. Please email hello@choresight.com directly.';
+      statusEl.className = 'contact-status error';
+    }
+  };
+
+  // Account Modal
+  window.openAccountModal = async () => {
+    const modal = document.getElementById('account-modal');
+    modal.classList.add('show');
+    
+    // Populate email
+    document.getElementById('account-email').textContent = currentUser?.email || '—';
+    
+    // Get user subscription data
+    const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
+    const userData = userDoc.exists() ? userDoc.data() : {};
+    
+    // Get workspace data for member count
+    let memberCount = 1;
+    if (currentWorkspaceId) {
+      const workspaceDoc = await getDoc(doc(db, 'workspaces', currentWorkspaceId));
+      if (workspaceDoc.exists()) {
+        memberCount = workspaceDoc.data().memberCount || 1;
+      }
+    }
+    
+    // Determine plan name
+    const planNames = {
+      'price_1ShbdxRsRJYdEBjocEnnOLj2': 'Weekly ($2/week)',
+      'price_1ShbeNRsRJYdEBjoYG5cj8cu': 'Monthly ($6/month)',
+      'price_1Shbf9RsRJYdEBjodXFnFsRw': 'Yearly ($55/year)'
+    };
+    const planId = userData.stripePriceId;
+    document.getElementById('account-plan').textContent = planNames[planId] || 'Free';
+    
+    // Status
+    const status = userData.subscriptionStatus || 'active';
+    const statusDisplay = {
+      'trial': 'Trial',
+      'active': 'Active',
+      'pastDue': 'Payment Failed',
+      'cancelled': 'Cancelled',
+      'expired': 'Expired'
+    };
+    const statusEl = document.getElementById('account-status');
+    statusEl.textContent = statusDisplay[status] || status;
+    statusEl.className = 'account-info-value status-' + status.toLowerCase();
+    
+    // Show/hide relevant date rows
+    document.getElementById('account-trial-row').style.display = 'none';
+    document.getElementById('account-next-billing-row').style.display = 'none';
+    document.getElementById('account-cancels-row').style.display = 'none';
+    
+    if (status === 'trial' && userData.trialEndDate) {
+      document.getElementById('account-trial-row').style.display = 'flex';
+      document.getElementById('account-trial-end').textContent = formatDate(userData.trialEndDate);
+    }
+    
+    if ((status === 'active' || status === 'trial') && userData.nextBillingDate) {
+      document.getElementById('account-next-billing-row').style.display = 'flex';
+      document.getElementById('account-next-billing').textContent = formatDate(userData.nextBillingDate);
+    }
+    
+    if (status === 'cancelled' && userData.subscriptionEndDate) {
+      document.getElementById('account-cancels-row').style.display = 'flex';
+      document.getElementById('account-cancels-at').textContent = formatDate(userData.subscriptionEndDate);
+    }
+    
+    // Member count
+    document.getElementById('account-members').textContent = memberCount === 1 ? '1 (just you)' : memberCount;
+    
+    // Show/hide Manage Billing button based on whether user has Stripe subscription
+    const manageBillingBtn = document.getElementById('manage-billing-btn');
+    if (userData.stripeCustomerId) {
+      manageBillingBtn.style.display = 'block';
+    } else {
+      manageBillingBtn.style.display = 'none';
+    }
+  };
+
+  window.closeAccountModal = () => {
+    document.getElementById('account-modal').classList.remove('show');
+  };
+
+  function formatDate(timestamp) {
+    if (!timestamp) return '—';
+    const date = new Date(timestamp);
+    return date.toLocaleDateString('en-US', { 
+      month: 'short', 
+      day: 'numeric', 
+      year: 'numeric' 
+    });
+  }
+
+  window.sendInvite = async () => {
+    const email = document.getElementById('invite-email-input').value.trim().toLowerCase();
+    if (!email) {
+      alert('Please enter an email address');
+      return;
+    }
+
+    if (!currentWorkspaceId) {
+      alert('No workspace found');
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'send',
+          userId: currentUser.uid,
+          workspaceId: currentWorkspaceId,
+          inviteEmail: email
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        alert('Invite sent to ' + email);
+        document.getElementById('invite-email-input').value = '';
+      } else {
+        alert(data.error || 'Failed to send invite');
+      }
+    } catch (error) {
+      console.error('Invite error:', error);
+      alert('Error sending invite');
+    }
+  };
+
+  function renderTeamMembers() {
+    const container = document.getElementById('team-members-list');
+    if (!container || !currentWorkspace) return;
+
+    let html = '<h4>Current Members</h4>';
+    
+    for (const member of teamUsers) {
+      const isOwner = member.id === currentWorkspace.ownerId;
+      const canRemove = currentUser.uid === currentWorkspace.ownerId && !isOwner;
+      
+      html += `
+        <div class="team-member">
+          <div class="member-info">
+            <span>${member.email || member.displayName}</span>
+            <span class="member-role">${isOwner ? 'Owner' : 'Member'}</span>
+          </div>
+          ${canRemove ? `<button class="remove-btn" onclick="removeMember('${member.id}')">Remove</button>` : ''}
+        </div>
+      `;
+    }
+
+    container.innerHTML = html;
+  }
+
+  window.removeMember = async (memberId) => {
+    if (!confirm('Remove this member from your workspace?')) return;
+
+    try {
+      const response = await fetch('/api/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'remove',
+          userId: currentUser.uid,
+          workspaceId: currentWorkspaceId,
+          memberUserId: memberId
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        alert('Member removed');
+        renderTeamMembers();
+      } else {
+        alert(data.error || 'Failed to remove member');
+      }
+    } catch (error) {
+      console.error('Remove error:', error);
+      alert('Error removing member');
+    }
+  };
+
+  // Check for pending invites
+  async function checkPendingInvites() {
+    if (!currentUser) return;
+
+    try {
+      const response = await fetch('/api/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'list',
+          userId: currentUser.uid
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.invites && data.invites.length > 0) {
+        document.getElementById('pending-invites-banner').classList.add('show');
+        document.getElementById('pending-invites-text').textContent = 
+          `You have ${data.invites.length} pending invite${data.invites.length > 1 ? 's' : ''}`;
+        window.pendingInvites = data.invites;
+      }
+    } catch (error) {
+      console.error('Error checking invites:', error);
+    }
+  }
+
+  // Check for pending invites for a new user (before they have a workspace)
+  async function checkPendingInvitesForNewUser() {
+    if (!currentUser) return false;
+
+    try {
+      const response = await fetch('/api/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'list',
+          userId: currentUser.uid
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.invites && data.invites.length > 0) {
+        window.pendingInvites = data.invites;
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Error checking invites:', error);
+      return false;
+    }
+  }
+
+  // Show pending invites screen for new users (instead of welcome screen)
+  function showPendingInvitesForNewUser() {
+    const invites = window.pendingInvites || [];
+    if (invites.length === 0) {
+      showWelcomeScreen();
+      return;
+    }
+
+    // Create/show a special invite acceptance screen
+    let inviteScreen = document.getElementById('new-user-invite-screen');
+    if (!inviteScreen) {
+      inviteScreen = document.createElement('div');
+      inviteScreen.id = 'new-user-invite-screen';
+      inviteScreen.className = 'subscription-screen show';
+      document.body.appendChild(inviteScreen);
+    }
+
+    const invite = invites[0]; // Show first invite
+    inviteScreen.innerHTML = `
+      <div class="welcome-content">
+        <h2>You're Invited!</h2>
+        <p><strong>${invite.invitedByEmail || 'Someone'}</strong> wants to share their household tasks with you on Choresight.</p>
+        <p>Join their workspace to see and manage recurring tasks together.</p>
+        <div style="margin: 30px 0;">
+          <button class="primary-btn" onclick="acceptInviteAsNewUser('${invite.id}')">Join Workspace</button>
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted);">
+          Or <a href="#" onclick="declineAndShowWelcome('${invite.id}'); return false;">start your own workspace instead</a>
+        </p>
+      </div>
+    `;
+    inviteScreen.classList.add('show');
+  }
+
+  window.acceptInviteAsNewUser = async (inviteId) => {
+    try {
+      const response = await fetch('/api/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'accept',
+          userId: currentUser.uid,
+          inviteId: inviteId
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        // Reload to show the app with the new workspace
+        window.location.reload();
+      } else {
+        alert(data.error || 'Failed to accept invite');
+      }
+    } catch (error) {
+      console.error('Accept invite error:', error);
+      alert('Error accepting invite');
+    }
+  };
+
+  window.declineAndShowWelcome = async (inviteId) => {
+    try {
+      await fetch('/api/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'decline',
+          inviteId: inviteId
+        })
+      });
+    } catch (error) {
+      console.error('Decline error:', error);
+    }
+    
+    // Hide invite screen and show welcome
+    const inviteScreen = document.getElementById('new-user-invite-screen');
+    if (inviteScreen) inviteScreen.classList.remove('show');
+    showWelcomeScreen();
+  };
+
+  window.showPendingInvites = () => {
+    const invites = window.pendingInvites || [];
+    const container = document.getElementById('pending-invites-list');
+    
+    let html = '';
+    for (const invite of invites) {
+      html += `
+        <div style="padding: 15px; border: 1px solid var(--border); margin-bottom: 10px; border-radius: var(--radius);">
+          <p><strong>${invite.invitedByEmail}</strong> invited you to join their workspace.</p>
+          <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <button class="primary-btn" onclick="acceptInvite('${invite.id}')">Accept</button>
+            <button class="secondary-btn" onclick="declineInvite('${invite.id}')">Decline</button>
+          </div>
+        </div>
+      `;
+    }
+    
+    if (!html) {
+      html = '<p>No pending invites</p>';
+    }
+    
+    container.innerHTML = html;
+    document.getElementById('pending-invites-modal').classList.add('show');
+  };
+
+  window.closePendingInvitesModal = () => {
+    document.getElementById('pending-invites-modal').classList.remove('show');
+  };
+
+  window.acceptInvite = async (inviteId) => {
+    try {
+      const response = await fetch('/api/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'accept',
+          userId: currentUser.uid,
+          inviteId: inviteId
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        alert('Invite accepted! You\'re now part of the workspace.');
+        window.location.reload();
+      } else {
+        alert(data.error || 'Failed to accept invite');
+      }
+    } catch (error) {
+      console.error('Accept error:', error);
+      alert('Error accepting invite');
+    }
+  };
+
+  window.declineInvite = async (inviteId) => {
+    try {
+      const response = await fetch('/api/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'decline',
+          inviteId: inviteId
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        // Remove from local list and re-render
+        window.pendingInvites = window.pendingInvites.filter(i => i.id !== inviteId);
+        showPendingInvites();
+        
+        if (window.pendingInvites.length === 0) {
+          document.getElementById('pending-invites-banner').classList.remove('show');
+          closePendingInvitesModal();
+        }
+      }
+    } catch (error) {
+      console.error('Decline error:', error);
+      alert('Error declining invite');
+    }
+  };
+
+  // Gift Code System
+  window.showGiftCodeInput = () => {
+    document.getElementById('gift-code-section').style.display = 'block';
+    document.getElementById('gift-code-input').focus();
+  };
+
+  window.redeemGiftCode = async () => {
+    const codeInput = document.getElementById('gift-code-input');
+    const errorEl = document.getElementById('gift-code-error');
+    const code = codeInput.value.trim().toUpperCase();
+    
+    if (!code) {
+      errorEl.textContent = 'Please enter a code';
+      errorEl.style.display = 'block';
+      return;
+    }
+    
+    if (!currentUser) {
+      errorEl.textContent = 'Please sign in first';
+      errorEl.style.display = 'block';
+      return;
+    }
+    
+    errorEl.style.display = 'none';
+    
+    try {
+      // Check if code exists and is valid
+      const codeDoc = await getDoc(doc(db, 'giftCodes', code));
+      
+      if (!codeDoc.exists()) {
+        errorEl.textContent = 'Invalid code';
+        errorEl.style.display = 'block';
+        return;
+      }
+      
+      const codeData = codeDoc.data();
+      
+      // Check if code has expired (code expiration, not trial)
+      // Handle both Firestore Timestamp objects and raw numbers
+      let expiresAt = codeData.expiresAt;
+      if (expiresAt && typeof expiresAt.toMillis === 'function') {
+        expiresAt = expiresAt.toMillis();
+      }
+      if (expiresAt && expiresAt < Date.now()) {
+        errorEl.textContent = 'This code has expired';
+        errorEl.style.display = 'block';
+        return;
+      }
+      
+      // Check usage limits
+      const useCount = codeData.useCount || 0;
+      const maxUses = codeData.maxUses; // undefined = single use, 0 = unlimited, number = limit
+      
+      if (maxUses === undefined && codeData.used) {
+        // Single-use code that's been used
+        errorEl.textContent = 'This code has already been used';
+        errorEl.style.display = 'block';
+        return;
+      }
+      
+      if (maxUses !== undefined && maxUses !== 0 && useCount >= maxUses) {
+        // Multi-use code that's hit its limit
+        errorEl.textContent = 'This code has reached its usage limit';
+        errorEl.style.display = 'block';
+        return;
+      }
+      
+      // Check if this user already used this code
+      const usedBy = codeData.usedBy || [];
+      if (usedBy.includes(currentUser.uid)) {
+        errorEl.textContent = 'You have already used this code';
+        errorEl.style.display = 'block';
+        return;
+      }
+      
+      // Calculate trial end date (default 30 days, or custom from code)
+      const trialDays = codeData.trialDays || 30;
+      const trialEndDate = Date.now() + (trialDays * 24 * 60 * 60 * 1000);
+      
+      // Create workspace for user
+      const workspaceId = 'workspace_' + currentUser.uid;
+      const workspaceRef = doc(db, 'workspaces', workspaceId);
+      
+      await setDoc(workspaceRef, {
+        ownerId: currentUser.uid,
+        ownerEmail: currentUser.email,
+        members: [currentUser.uid],
+        memberEmails: [currentUser.email],
+        memberCount: 1,
+        subscriptionStatus: 'trial',
+        onboardingComplete: false,
+        giftCode: code,
+        createdAt: Date.now(),
+      });
+      
+      // Update user with subscription info
+      await setDoc(doc(db, 'users', currentUser.uid), {
+        workspaceId: workspaceId,
+        role: 'owner',
+        subscriptionStatus: 'trial',
+        trialStartDate: Date.now(),
+        trialEndDate: trialEndDate,
+        giftCode: code,
+      }, { merge: true });
+      
+      // Update code usage
+      await setDoc(doc(db, 'giftCodes', code), {
+        ...codeData,
+        used: true,
+        useCount: useCount + 1,
+        usedBy: [...usedBy, currentUser.uid],
+        lastUsedAt: Date.now(),
+      });
+      
+      // Send welcome email
+      try {
+        await fetch('/api/invite', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'welcome',
+            email: currentUser.email
+          })
+        });
+      } catch (e) {
+        console.error('Failed to send welcome email:', e);
+      }
+      
+      // Success - reload to show onboarding
+      alert(`Gift code redeemed! You have ${trialDays} days free.`);
+      window.location.reload();
+      
+    } catch (error) {
+      console.error('Gift code error:', error);
+      errorEl.textContent = 'Error redeeming code. Please try again.';
+      errorEl.style.display = 'block';
+    }
+  };
+
+  // Donations (pay-what-you-want, one-time) — replaces the old subscription checkout.
+  window.startCheckout = async (amount) => {
+    if (!currentUser) { alert('Please sign in first'); return; }
+    const cents = Math.max(100, Math.round((Number(amount) || 5) * 100));
+    try {
+      const response = await fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: cents,
+          purpose: 'donation',
+          userId: currentUser.uid,
+          userEmail: currentUser.email,
+          successUrl: window.location.origin + '/?donated=true',
+          cancelUrl: window.location.origin + '/'
+        })
+      });
+      const data = await response.json();
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        alert('Could not start checkout. Please try again.');
+      }
+    } catch (error) {
+      console.error('Checkout error:', error);
+      alert('Could not start checkout. Please try again.');
+    }
+  };
+
+  // Free access on registration: create the workspace and enter the app (no payment).
+  window.getStartedFree = async (btn) => {
+    if (!currentUser) { alert('Please sign in first'); return; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Setting up…'; }
+    try {
+      const workspaceId = 'workspace_' + currentUser.uid;
+      const existing = await getDoc(doc(db, 'workspaces', workspaceId));
+      if (!existing.exists()) {
+        await setDoc(doc(db, 'workspaces', workspaceId), {
+          ownerId: currentUser.uid,
+          ownerEmail: currentUser.email,
+          members: [currentUser.uid],
+          memberEmails: [currentUser.email],
+          memberCount: 1,
+          subscriptionStatus: 'active',
+          onboardingComplete: false,
+          createdAt: Date.now(),
+        });
+      }
+      await setDoc(doc(db, 'users', currentUser.uid), {
+        workspaceId: workspaceId,
+        role: 'owner',
+        subscriptionStatus: 'active',
+        hasDonated: false,
+        createdAt: Date.now(),
+      }, { merge: true });
+      hideAllSubscriptionScreens();
+      showFullApp();
+    } catch (error) {
+      console.error('Get started error:', error);
+      alert('Something went wrong. Please try again.');
+      if (btn) { btn.disabled = false; btn.textContent = 'Get started'; }
+    }
+  };
+
+  // Tip jar modal controls
+  window.openTipModal = () => {
+    document.getElementById('tip-nudge')?.classList.remove('show');
+    document.getElementById('tip-modal')?.classList.add('show');
+  };
+  window.closeTipModal = () => {
+    document.getElementById('tip-modal')?.classList.remove('show');
+  };
+  window.selectTipAmount = (amt, el) => {
+    document.querySelectorAll('#tip-modal .tip-amt').forEach(b => b.classList.remove('selected'));
+    if (el) el.classList.add('selected');
+    const custom = document.getElementById('tip-custom');
+    if (custom) custom.value = '';
+    document.getElementById('tip-modal').dataset.amount = amt;
+  };
+  window.onTipCustom = (v) => {
+    document.querySelectorAll('#tip-modal .tip-amt').forEach(b => b.classList.remove('selected'));
+    document.getElementById('tip-modal').dataset.amount = v;
+  };
+  window.submitTip = () => {
+    const amt = Number(document.getElementById('tip-modal').dataset.amount) || 5;
+    startCheckout(Math.max(1, amt));
+  };
+  window.dismissNudge = () => {
+    document.getElementById('tip-nudge')?.classList.remove('show');
+  };
+
+  // Weekly support nudge: at most once a week, only for users who haven't donated.
+  let nudgeChecked = false;
+  async function maybeShowNudge(userData) {
+    if (nudgeChecked || !userData) return;
+    nudgeChecked = true;
+    try {
+      if (userData.hasDonated) return;
+      const WEEK = 7 * 24 * 60 * 60 * 1000;
+      const last = userData.lastNudgeShown || 0;
+      if (Date.now() - last < WEEK) return;
+      document.getElementById('tip-nudge')?.classList.add('show');
+      if (currentUser) {
+        await setDoc(doc(db, 'users', currentUser.uid), { lastNudgeShown: Date.now() }, { merge: true });
+      }
+    } catch (error) {
+      console.error('Nudge error:', error);
+    }
+  }
+
+  // Load feature toggle states from localStorage
+  function loadFeatureToggles() {
+    const features = ['calendar', 'snooze', 'history', 'multiuser'];
+    const defaults = { calendar: false, snooze: true, history: false, multiuser: false };
+    
+    features.forEach(feature => {
+      const saved = localStorage.getItem(`feature-${feature}`);
+      const enabled = saved !== null ? saved === 'true' : defaults[feature];
+      document.getElementById(`${feature}-toggle`).checked = enabled;
+      applyFeatureToggle(feature, enabled);
+    });
+  }
+
+  // Toggle a feature on/off
+  window.toggleFeature = (feature, enabled) => {
+    // Check if turning off calendar with scheduled loops
+    if (feature === 'calendar' && !enabled) {
+      const dismissWarning = localStorage.getItem('calendar-warning-dismissed') === 'true';
+      const hasScheduledLoops = tasks.some(t => t.calendarDay !== undefined && t.calendarDay !== null);
+      
+      if (hasScheduledLoops && !dismissWarning) {
+        // Show warning modal instead of toggling immediately
+        document.getElementById('calendar-warning-modal').classList.add('show');
+        return;
+      }
+    }
+    
+    localStorage.setItem(`feature-${feature}`, enabled);
+    applyFeatureToggle(feature, enabled);
+    if (feature === 'multiuser') {
+      renderTasks(); // Re-render to show/hide assignee dropdowns
+    }
+  };
+  
+  window.cancelCalendarToggle = () => {
+    document.getElementById('calendar-warning-modal').classList.remove('show');
+    // Reset the checkbox to checked
+    document.getElementById('calendar-toggle').checked = true;
+  };
+  
+  window.confirmCalendarToggle = () => {
+    // Check if user wants to dismiss future warnings
+    if (document.getElementById('calendar-warning-dismiss').checked) {
+      localStorage.setItem('calendar-warning-dismissed', 'true');
+    }
+    document.getElementById('calendar-warning-modal').classList.remove('show');
+    // Now actually toggle it off
+    localStorage.setItem('feature-calendar', false);
+    applyFeatureToggle('calendar', false);
+  };
+
+  // Apply the toggle to the DOM
+  function applyFeatureToggle(feature, enabled) {
+    if (feature === 'multiuser') {
+      multiUserMode = enabled;
+      if (enabled) {
+        document.body.classList.add('multiuser-mode');
+      } else {
+        document.body.classList.remove('multiuser-mode');
+      }
+    } else {
+      if (enabled) {
+        document.body.classList.add(`show-${feature}`);
+      } else {
+        document.body.classList.remove(`show-${feature}`);
+      }
+    }
+  }
+
+  // Register user in the team
+  async function registerUser(user) {
+    try {
+      const userRef = doc(db, 'users', user.uid);
+      await setDoc(userRef, {
+        email: user.email,
+        displayName: user.displayName || user.email.split('@')[0],
+        photoURL: user.photoURL || null,
+        lastSeen: Date.now()
+      }, { merge: true });
+    } catch (error) {
+      console.error('Error registering user:', error);
+    }
+  }
+
+  // Toggle multi-user mode
+  window.toggleMultiUser = (enabled) => {
+    multiUserMode = enabled;
+    localStorage.setItem('multiUserMode', enabled);
+    if (enabled) {
+      document.body.classList.add('multiuser-mode');
+    } else {
+      document.body.classList.remove('multiuser-mode');
+    }
+    renderTasks();
+  };
+
+  function subscribeToData() {
+    // Get current user's workspace
+    const userRef = doc(db, 'users', currentUser.uid);
+    
+    unsubscribeUserDoc = onSnapshot(userRef, async (userSnap) => {
+      if (!userSnap.exists()) {
+        // New user doc - check for old data to migrate
+        await checkAndMigrateOldData();
+        return;
+      }
+      
+      const userData = userSnap.data();
+      currentWorkspaceId = userData.workspaceId;
+      
+      if (!currentWorkspaceId) {
+        // User has no workspace yet - check for old data to migrate
+        await checkAndMigrateOldData();
+        return;
+      }
+      
+      // Check if workspace needs onboarding
+      const workspaceDoc = await getDoc(doc(db, 'workspaces', currentWorkspaceId));
+      if (workspaceDoc.exists() && !workspaceDoc.data().onboardingComplete) {
+        // Show onboarding for new workspaces (but not migrated ones)
+        if (!workspaceDoc.data().migratedFrom) {
+          showOnboarding();
+        }
+      }
+      
+      // Subscribe to workspace members (for assignee dropdown)
+      const workspaceRef = doc(db, 'workspaces', currentWorkspaceId);
+      unsubscribeWorkspace = onSnapshot(workspaceRef, (workspaceSnap) => {
+        if (workspaceSnap.exists()) {
+          const wsData = workspaceSnap.data();
+          currentWorkspace = { id: workspaceSnap.id, ...wsData };
+          // Load team members from workspace
+          loadWorkspaceMembers(wsData.members || []);
+        }
+      });
+      
+      // Subscribe to tasks within this workspace
+      const tasksRef = collection(db, 'workspaces', currentWorkspaceId, 'tasks');
+      const q = query(tasksRef);
+      unsubscribeTasks = onSnapshot(q, (snapshot) => {
+        tasks = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          let intervalMs = data.intervalMs;
+          if (intervalMs === undefined && (data.intervalDays !== undefined || data.intervalHours !== undefined)) {
+            const days = data.intervalDays || 0;
+            const hours = data.intervalHours || 0;
+            intervalMs = (days * 24 * 60 * 60 * 1000) + (hours * 60 * 60 * 1000);
+          }
+          tasks.push({ 
+            id: docSnap.id, 
+            name: data.name,
+            intervalMs: intervalMs || 0,
+            checked: data.checked || false,
+            category: data.category || 'Should',
+            completedAt: data.lastCompleted || data.completedAt,
+            snoozeCount: data.snoozeCount || 0,
+            snoozeUntil: data.snoozeUntil,
+            calendarDay: data.calendarDay,
+            createdAt: data.createdAt,
+            createdBy: data.createdBy,
+            assignedTo: data.assignedTo || null
+          });
+        });
+        window.tasks = tasks;
+        processTaskTimers();
+        renderTasks();
+      });
+
+      // Subscribe to calendar within this workspace
+      const calendarRef = doc(db, 'workspaces', currentWorkspaceId, 'settings', 'calendar');
+      unsubscribeCalendar = onSnapshot(calendarRef, (docSnap) => {
+        if (docSnap.exists()) {
+          calendarData = docSnap.data();
+        } else {
+          calendarData = { '0': {}, '1': {}, '2': {}, '3': {}, '4': {}, '5': {}, '6': {} };
+        }
+        renderCalendar();
+      });
+
+      // Subscribe to history within this workspace
+      const historyRef = collection(db, 'workspaces', currentWorkspaceId, 'history');
+      const historyQuery = query(historyRef, orderBy('timestamp', 'desc'), limit(50));
+      unsubscribeHistory = onSnapshot(historyQuery, (snapshot) => {
+        history = [];
+        snapshot.forEach((docSnap) => {
+          history.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        renderHistory();
+      });
+    });
+  }
+
+  async function loadWorkspaceMembers(memberIds) {
+    teamUsers = [];
+    for (const memberId of memberIds) {
+      const memberDoc = await getDoc(doc(db, 'users', memberId));
+      if (memberDoc.exists()) {
+        teamUsers.push({ id: memberDoc.id, ...memberDoc.data() });
+      }
+    }
+    renderTasks(); // Re-render to update assignee dropdowns
+  }
+
+  async function saveTask(task) {
+    if (!currentWorkspaceId) {
+      console.error('No workspace to save task to');
+      return;
+    }
+    try {
+      const taskRef = doc(db, 'workspaces', currentWorkspaceId, 'tasks', task.id);
+      await setDoc(taskRef, {
+        name: task.name,
+        intervalMs: task.intervalMs,
+        checked: task.checked,
+        category: task.category,
+        completedAt: task.completedAt || null,
+        lastCompleted: task.completedAt || null,
+        snoozeCount: task.snoozeCount || 0,
+        snoozeUntil: task.snoozeUntil || null,
+        calendarDay: task.calendarDay !== undefined ? task.calendarDay : null,
+        createdAt: task.createdAt || Date.now(),
+        createdBy: task.createdBy || (currentUser ? currentUser.email : 'unknown'),
+        assignedTo: task.assignedTo || null
+      });
+    } catch (error) {
+      console.error('Error saving task:', error);
+    }
+  }
+
+  async function deleteTask(taskId) {
+    if (!currentWorkspaceId) return;
+    try {
+      await deleteDoc(doc(db, 'workspaces', currentWorkspaceId, 'tasks', taskId));
+    } catch (error) {
+      console.error('Error deleting task:', error);
+    }
+  }
+
+  async function saveCalendar() {
+    if (!currentWorkspaceId) return;
+    try {
+      await setDoc(doc(db, 'workspaces', currentWorkspaceId, 'settings', 'calendar'), calendarData);
+    } catch (error) {
+      console.error('Error saving calendar:', error);
+    }
+  }
+
+  async function addHistoryEntry(action, taskName, user) {
+    if (!currentWorkspaceId) return;
+    try {
+      await addDoc(collection(db, 'workspaces', currentWorkspaceId, 'history'), {
+        action,
+        taskName,
+        user: user || (currentUser ? currentUser.email : 'unknown'),
+        timestamp: Date.now()
+      });
+    } catch (error) {
+      console.error('Error adding history:', error);
+    }
+  }
+
+  function highlightToday() {
+    const today = new Date().getDay();
+    document.querySelectorAll('.calendar-day').forEach(el => el.classList.remove('today'));
+    const todayEl = document.querySelector(`.calendar-day[data-day="${today}"]`);
+    if (todayEl) todayEl.classList.add('today');
+  }
+
+  function checkSaturdayClear() {
+    const now = new Date();
+    const lastClear = localStorage.getItem('lastSaturdayClear');
+    const lastClearDate = lastClear ? new Date(lastClear) : null;
+    
+    if (now.getDay() === 6 && now.getHours() < 12) {
+      if (!lastClearDate || (now - lastClearDate) > 6 * 24 * 60 * 60 * 1000) {
+        calendarData = { '0': {}, '1': {}, '2': {}, '3': {}, '4': {}, '5': {}, '6': {} };
+        tasks.forEach(t => { 
+          if (t.calendarDay !== undefined) {
+            delete t.calendarDay;
+            saveTask(t);
+          }
+        });
+        saveCalendar();
+        localStorage.setItem('lastSaturdayClear', now.toISOString());
+      }
+    }
+  }
+
+  function renderCalendar() {
+    // Calendar just shows day headers and task drop zones now
+    // No additional fields to render
+  }
+
+  function renderHistory() {
+    const historyList = document.getElementById('history-list');
+    historyList.innerHTML = '';
+    
+    history.forEach(entry => {
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      if (entry.action === 'completed') item.classList.add('history-completed');
+      if (entry.action === 'snoozed') item.classList.add('history-snoozed');
+      
+      const actionText = entry.action === 'completed' ? 'Completed' : 'Postponed';
+      const time = new Date(entry.timestamp).toLocaleString();
+      const user = entry.user ? entry.user.split('@')[0] : '';
+      
+      item.innerHTML = `
+        <span><em class="action">${actionText}:</em> ${entry.taskName} ${user ? `(${user})` : ''}</span>
+        <span class="time">${time}</span>
+      `;
+      historyList.appendChild(item);
+    });
+  }
+
+  function processTaskTimers() {
+    const now = Date.now();
+
+    tasks.forEach(task => {
+      let changed = false;
+      
+      if (task.category === 'Snoozed' && task.snoozeUntil && now >= task.snoozeUntil) {
+        task.category = 'Uncategorized';
+        delete task.snoozeUntil;
+        changed = true;
+      }
+
+      if (task.category === 'Completed' && task.checked && task.intervalMs > 0) {
+        const elapsed = now - task.completedAt;
+        if (elapsed >= task.intervalMs) {
+          task.checked = false;
+          task.category = 'Uncategorized';
+          task.snoozeCount = 0;
+          delete task.completedAt;
+          changed = true;
+        }
+      }
+      
+      if (changed) saveTask(task);
+    });
+  }
+
+  function renderTasks() {
+    document.querySelectorAll('.taskList').forEach(list => list.innerHTML = '');
+    document.querySelectorAll('.day-tasks').forEach(list => list.innerHTML = '');
+
+    tasks.forEach((task, index) => {
+      const el = createTaskElement(task, index);
+      
+      if (task.calendarDay !== undefined && task.calendarDay !== null) {
+        const dayTasks = document.querySelector(`.day-tasks[data-day="${task.calendarDay}"]`);
+        if (dayTasks) {
+          dayTasks.appendChild(el);
+          return;
+        }
+      }
+      
+      const list = document.getElementById(`list-${task.category}`);
+      if (list) list.appendChild(el);
+    });
+  }
+
+  function createTaskElement(task, index) {
+    const now = Date.now();
+    const el = document.createElement('div');
+    el.className = 'task';
+    el.draggable = true;
+    el.dataset.index = index;
+
+    const isCompleted = task.category === 'Completed';
+    const isSnoozed = task.category === 'Snoozed';
+    const activeCategories = ['Uncategorized', 'Must', 'Should', 'Could'];
+    const isActive = !task.checked && task.intervalMs > 0 && activeCategories.includes(task.category);
+
+    if (isCompleted) el.classList.add('completed');
+    if (isSnoozed) el.classList.add('snoozed');
+    if (isActive) el.classList.add('active');
+
+    el.addEventListener('dblclick', () => openModal(index));
+
+    const header = document.createElement('div');
+    header.className = 'task-header';
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = task.checked || false;
+    checkbox.addEventListener('change', () => handleCheck(index, checkbox.checked));
+
+    const title = document.createElement('span');
+    title.className = 'task-title';
+    title.contentEditable = true;
+    title.textContent = task.name;
+    title.addEventListener('blur', () => {
+      if (title.textContent !== task.name) {
+        tasks[index].name = title.textContent;
+        saveTask(tasks[index]);
+      }
+    });
+
+    header.appendChild(checkbox);
+    header.appendChild(title);
+    el.appendChild(header);
+
+    // Assignee indicator (shown when assigned and in multiuser mode)
+    if (task.assignedTo) {
+      const assignedUser = teamUsers.find(u => u.email === task.assignedTo);
+      if (assignedUser) {
+        const indicator = document.createElement('div');
+        indicator.className = 'assignee-indicator';
+        const colorIndex = teamUsers.findIndex(u => u.email === task.assignedTo) % 8;
+        indicator.classList.add(`color-${colorIndex}`);
+        indicator.textContent = assignedUser.displayName || assignedUser.email.split('@')[0];
+        el.appendChild(indicator);
+      }
+    }
+
+    // Assignee dropdown (only shown in multiuser mode via CSS)
+    const assigneeRow = document.createElement('div');
+    assigneeRow.className = 'assignee-row';
+    const assigneeSelect = document.createElement('select');
+    assigneeSelect.className = 'assignee-select';
+    
+    const noneOption = document.createElement('option');
+    noneOption.value = '';
+    noneOption.textContent = '— Unassigned —';
+    assigneeSelect.appendChild(noneOption);
+    
+    teamUsers.forEach(user => {
+      const option = document.createElement('option');
+      option.value = user.email;
+      option.textContent = user.displayName || user.email.split('@')[0];
+      if (task.assignedTo === user.email) {
+        option.selected = true;
+      }
+      assigneeSelect.appendChild(option);
+    });
+    
+    assigneeSelect.addEventListener('change', (e) => {
+      e.stopPropagation();
+      tasks[index].assignedTo = e.target.value || null;
+      saveTask(tasks[index]);
+    });
+    
+    assigneeRow.appendChild(assigneeSelect);
+    el.appendChild(assigneeRow);
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const days = Math.floor(task.intervalMs / (24 * 60 * 60 * 1000));
+    const hours = Math.floor((task.intervalMs % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+    if (task.intervalMs > 0) {
+      meta.textContent = `every ${days}d ${hours}h`;
+    } else {
+      meta.textContent = `once`;
+    }
+    el.appendChild(meta);
+
+    if (isCompleted && task.completedAt && task.intervalMs > 0) {
+      const countdown = document.createElement('div');
+      countdown.className = 'countdown editable';
+      const remaining = (task.completedAt + task.intervalMs) - now;
+      countdown.textContent = formatCountdown(remaining);
+      countdown.title = 'Edit';
+      countdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(index);
+      });
+      el.appendChild(countdown);
+    }
+
+    if (isSnoozed && task.snoozeUntil) {
+      const countdown = document.createElement('div');
+      countdown.className = 'countdown';
+      const remaining = task.snoozeUntil - now;
+      countdown.textContent = formatCountdown(remaining);
+      el.appendChild(countdown);
+    }
+
+    const buttons = document.createElement('div');
+    buttons.className = 'task-buttons';
+
+    // Snooze button: available for active or completed tasks (not already snoozed)
+    if (isActive || isCompleted) {
+      const snoozeBtn = document.createElement('button');
+      snoozeBtn.className = 'snooze-btn';
+      snoozeBtn.textContent = isCompleted ? '+24h' : 'tomorrow';
+      snoozeBtn.title = isCompleted ? 'Add 24 hours' : 'Snooze until tomorrow';
+      snoozeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleSnooze(index);
+      });
+      buttons.appendChild(snoozeBtn);
+    }
+
+    const infoBtn = document.createElement('button');
+    infoBtn.className = 'info-btn';
+    infoBtn.textContent = '···';
+    infoBtn.title = 'Details';
+    infoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(index);
+    });
+    buttons.appendChild(infoBtn);
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.textContent = '×';
+    deleteBtn.title = 'Remove';
+    deleteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteTask(task.id);
+    });
+    buttons.appendChild(deleteBtn);
+
+    el.appendChild(buttons);
+
+    el.addEventListener('dragstart', (e) => {
+      el.classList.add('dragging');
+      e.dataTransfer.setData('text/plain', index);
+    });
+    el.addEventListener('dragend', () => el.classList.remove('dragging'));
+
+    return el;
+  }
+
+  function formatCountdown(ms) {
+    if (ms <= 0) return 'due';
+    const hours = Math.floor(ms / (60 * 60 * 1000));
+    const minutes = Math.floor((ms % (60 * 60 * 1000)) / (60 * 1000));
+    if (hours >= 24) {
+      const days = Math.floor(hours / 24);
+      const remHours = hours % 24;
+      return `${days}d ${remHours}h`;
+    }
+    return `${hours}h ${minutes}m`;
+  }
+
+  window.openModal = (index) => {
+    editingTaskIndex = index;
+    const task = tasks[index];
+    const now = Date.now();
+    
+    document.getElementById('modal-name').value = task.name;
+    const days = Math.floor(task.intervalMs / (24 * 60 * 60 * 1000));
+    const hours = Math.floor((task.intervalMs % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+    document.getElementById('modal-days').value = days;
+    document.getElementById('modal-hours').value = hours;
+    
+    const countdownSection = document.getElementById('modal-countdown-section');
+    if (task.category === 'Completed' && task.completedAt && task.intervalMs > 0) {
+      countdownSection.style.display = 'block';
+      const remaining = (task.completedAt + task.intervalMs) - now;
+      const remainingHours = Math.max(0, Math.floor(remaining / (60 * 60 * 1000)));
+      document.getElementById('modal-countdown').value = remainingHours;
+    } else {
+      countdownSection.style.display = 'none';
+    }
+    
+    const createdAt = task.createdAt ? new Date(task.createdAt).toLocaleString() : 'Unknown';
+    const createdBy = task.createdBy || 'Unknown';
+    document.getElementById('modal-created').textContent = `Added: ${createdAt}`;
+    document.getElementById('modal-creator').textContent = `By: ${createdBy}`;
+    
+    document.getElementById('task-modal').classList.add('show');
+  };
+
+  window.closeModal = () => {
+    document.getElementById('task-modal').classList.remove('show');
+    editingTaskIndex = null;
+  };
+
+  window.saveModal = () => {
+    if (editingTaskIndex === null) return;
+    const task = tasks[editingTaskIndex];
+    const now = Date.now();
+    
+    task.name = document.getElementById('modal-name').value;
+    const days = parseInt(document.getElementById('modal-days').value) || 0;
+    const hours = parseInt(document.getElementById('modal-hours').value) || 0;
+    task.intervalMs = (days * 24 * 60 * 60 * 1000) + (hours * 60 * 60 * 1000);
+    
+    if (task.category === 'Completed' && task.completedAt) {
+      const newCountdownHours = parseInt(document.getElementById('modal-countdown').value) || 0;
+      task.completedAt = now + (newCountdownHours * 60 * 60 * 1000) - task.intervalMs;
+    }
+    
+    saveTask(task);
+    closeModal();
+  };
+
+  function handleCheck(index, checked) {
+    const task = tasks[index];
+    task.checked = checked;
+
+    if (checked) {
+      if (task.intervalMs === 0) {
+        addHistoryEntry('completed', task.name);
+        deleteTask(task.id);
+        return;
+      } else {
+        task.category = 'Completed';
+        task.completedAt = Date.now();
+        task.snoozeCount = 0;
+        delete task.calendarDay;
+        addHistoryEntry('completed', task.name);
+      }
+    } else {
+      task.category = 'Uncategorized';
+      delete task.completedAt;
+    }
+    saveTask(task);
+  }
+
+  function handleSnooze(index) {
+    const task = tasks[index];
+    const now = Date.now();
+
+    if (task.category === 'Completed') {
+      // For completed tasks, add 24 hours
+      task.completedAt = (task.completedAt || now) + (24 * 60 * 60 * 1000);
+      addHistoryEntry('snoozed', task.name);
+    } else {
+      // Snooze until tomorrow at 8am
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(8, 0, 0, 0);
+      task.snoozeUntil = tomorrow.getTime();
+      task.category = 'Snoozed';
+      delete task.calendarDay;
+      addHistoryEntry('snoozed', task.name);
+    }
+    saveTask(task);
+  }
+
+  window.addTask = () => {
+    const name = document.getElementById('taskName').value.trim();
+    if (!name) return;
+
+    const days = parseInt(document.getElementById('intervalDays').value) || 0;
+    const hours = parseInt(document.getElementById('intervalHours').value) || 0;
+    const intervalMs = (days * 24 * 60 * 60 * 1000) + (hours * 60 * 60 * 1000);
+
+    const category = intervalMs === 0 ? 'Uncategorized' : 'Should';
+
+    const newTask = {
+      id: 'task_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+      name,
+      intervalMs,
+      checked: false,
+      category,
+      snoozeCount: 0,
+      createdAt: Date.now(),
+      createdBy: currentUser ? currentUser.email : 'unknown'
+    };
+
+    document.getElementById('taskName').value = '';
+    document.getElementById('intervalDays').value = '0';
+    document.getElementById('intervalHours').value = '0';
+    saveTask(newTask);
+  };
+
+  document.querySelectorAll('.taskList').forEach(list => {
+    list.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      list.style.background = 'rgba(0, 0, 0, 0.05)';
+    });
+    list.addEventListener('dragleave', () => {
+      list.style.background = '';
+    });
+    list.addEventListener('drop', (e) => {
+      e.preventDefault();
+      list.style.background = '';
+      const index = parseInt(e.dataTransfer.getData('text/plain'));
+      const section = list.closest('section');
+      if (section && tasks[index]) {
+        tasks[index].category = section.dataset.category;
+        delete tasks[index].calendarDay;
+        if (section.dataset.category !== 'Snoozed') {
+          delete tasks[index].snoozeUntil;
+        }
+        saveTask(tasks[index]);
+      }
+    });
+  });
+
+  document.querySelectorAll('.day-tasks').forEach(dayTasks => {
+    dayTasks.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dayTasks.style.background = 'rgba(0, 150, 0, 0.1)';
+    });
+    dayTasks.addEventListener('dragleave', () => {
+      dayTasks.style.background = '';
+    });
+    dayTasks.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dayTasks.style.background = '';
+      const index = parseInt(e.dataTransfer.getData('text/plain'));
+      const day = parseInt(dayTasks.dataset.day);
+      if (tasks[index]) {
+        tasks[index].calendarDay = day;
+        saveTask(tasks[index]);
+      }
+    });
+  });
+
+  setInterval(() => {
+    processTaskTimers();
+    renderTasks();
+    highlightToday();
+  }, 60000);
+
+  window.tasks = tasks;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "choresight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Choresight — free on registration, optional pay-what-you-want tip.",
+  "dependencies": {
+    "firebase-admin": "^12.0.0",
+    "stripe": "^14.0.0"
+  }
+}

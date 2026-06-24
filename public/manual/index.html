@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual — Choresight</title>
+  <meta name="description" content="Complete reference for using Choresight: every button, feature, and setting explained.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --text-primary: #1a1a2e;
+      --text-secondary: #4a4a68;
+      --text-muted: #7c7c91;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fc;
+      --bg-tertiary: #f0f2f7;
+      --accent: #2d5a7b;
+      --accent-light: #3d7a9e;
+      --border: #e2e4eb;
+      --radius: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      line-height: 1.7;
+      background: var(--bg-primary);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100; padding: 16px 0;
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .nav-cta {
+      background: var(--accent); color: white;
+      padding: 10px 20px; border-radius: var(--radius);
+      text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-light); }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+    /* Content */
+    .content {
+      padding: 120px 0 80px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin: 48px 0 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 28px 0 12px;
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    ul, ol {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--text-primary);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .section {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .ref-item {
+      background: var(--bg-secondary);
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      margin: 16px 0;
+    }
+
+    .ref-item h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .ref-item p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    .ref-item p + p {
+      margin-top: 8px;
+    }
+
+    code {
+      background: var(--bg-tertiary);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: var(--accent);
+    }
+
+    .toc {
+      background: var(--bg-secondary);
+      padding: 24px;
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+    }
+
+    .toc h3 {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    .toc ul {
+      margin-bottom: 0;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .toc li {
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-tertiary);
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .content { padding: 100px 0 60px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">Choresight</a>
+      <a href="/app/" class="nav-cta">Open App</a>
+    </div>
+  </nav>
+
+  <div class="content">
+    <div class="container">
+      <h1>Manual</h1>
+      <p class="subtitle">A complete reference for every feature in Choresight. For the philosophy and best practices, see the <a href="/guide/">Getting Started Guide</a>.</p>
+
+      <div class="toc">
+        <h3>Contents</h3>
+        <ul>
+          <li><a href="#adding-loops">Adding Loops</a></li>
+          <li><a href="#sections">Sections (Must, Should, Could, etc.)</a></li>
+          <li><a href="#loop-actions">Loop Actions</a></li>
+          <li><a href="#dragging">Dragging &amp; Organizing</a></li>
+          <li><a href="#calendar">Weekly Calendar</a></li>
+          <li><a href="#settings">Settings</a></li>
+          <li><a href="#account">Account &amp; Billing</a></li>
+          <li><a href="#teams">Teams &amp; Sharing</a></li>
+        </ul>
+      </div>
+
+      <div class="section" id="adding-loops">
+        <h2>Adding Loops</h2>
+        <p>The form at the top of the app lets you add new loops.</p>
+
+        <div class="ref-item">
+          <h4>Name field</h4>
+          <p>What you want to remember to notice. Keep it short and actionable: "Clean bathroom," "Check oil," "Water plants."</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Days / Hours</h4>
+          <p>How often this loop should come back around. Set <code>7 days</code> for weekly tasks, <code>30 days</code> for monthly, etc. You can combine days and hours for more precision.</p>
+          <p><strong>One-off tasks:</strong> Leave both at <code>0</code> to create a one-time task. It will go to "Needs Sorting" and won't repeat after completion — it simply disappears when done.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Add Loop button</h4>
+          <p>Creates the loop. If you set an interval, it goes to "Should" by default. If no interval (one-off), it goes to "Needs Sorting."</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Suggested button</h4>
+          <p>Opens a library of pre-built loops organized by category (Kitchen, Household, Pets, Kids, etc.). Click any category to see suggested loops with recommended intervals. Click a loop to add it instantly.</p>
+        </div>
+      </div>
+
+      <div class="section" id="sections">
+        <h2>Sections</h2>
+        <p>Loops are organized into sections based on priority and status.</p>
+
+        <div class="ref-item">
+          <h4>Needs Sorting</h4>
+          <p>The inbox. New one-off tasks land here. This is where you decide: Is this a Must, Should, or Could? Drag loops out of here during your daily check-in.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Must</h4>
+          <p>High priority. These need attention today or very soon. Red accent indicates urgency.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Should</h4>
+          <p>Normal priority. The default home for recurring loops. Blue accent.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Could</h4>
+          <p>Low priority. Nice to do if you have time, but not urgent. Gray accent.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Snoozed</h4>
+          <p>Loops you've postponed until tomorrow. They'll automatically return to their original section at 8am the next day. Only visible when Snooze is enabled in Settings.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Done</h4>
+          <p>Recently completed loops. They stay here briefly, then cycle back to their section when the interval passes. This gives you a record of recent wins.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Record (History)</h4>
+          <p>A chronological log of everything you've done: completions, snoozes, and other actions. Only visible when History is enabled in Settings.</p>
+        </div>
+      </div>
+
+      <div class="section" id="loop-actions">
+        <h2>Loop Actions</h2>
+        <p>Each loop has several ways to interact with it.</p>
+
+        <div class="ref-item">
+          <h4>Checkbox (clicking the loop)</h4>
+          <p>Marks the loop complete. It moves to "Done" and starts counting down until it's due again based on its interval.</p>
+          <p><strong>Unchecking a completed loop:</strong> Click it again to undo. It returns to its previous section as if you hadn't completed it.</p>
+          <p><strong>One-off tasks:</strong> Completing a loop with no interval removes it entirely — it won't come back.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>"tomorrow" button</h4>
+          <p>Snoozes the loop until 8am tomorrow. The loop moves to the Snoozed section and automatically returns when the snooze expires. Use this when something needs doing but not today.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>"+24h" button (on completed loops)</h4>
+          <p>Adds 24 hours to when the loop will next become active. Use this if you completed something but want a little extra time before it comes back.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>"···" button (Details)</h4>
+          <p>Opens the loop detail modal where you can edit the name, change the interval, or see when it was created.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>"×" button (Delete)</h4>
+          <p>Permanently removes the loop. This cannot be undone.</p>
+        </div>
+      </div>
+
+      <div class="section" id="dragging">
+        <h2>Dragging &amp; Organizing</h2>
+        <p>Loops can be dragged between sections to change their priority.</p>
+
+        <div class="ref-item">
+          <h4>Drag to a section</h4>
+          <p>Grab any loop and drag it to Must, Should, Could, or Needs Sorting to change its priority. The loop will stay in that section until you move it again or complete it.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Drag to a calendar day</h4>
+          <p>When the weekly calendar is visible, drag a loop to a specific day to schedule it. The loop will appear under that day as a reminder of when you plan to do it.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Drag out of Snoozed</h4>
+          <p>If you snoozed something but changed your mind, drag it back to Must, Should, or Could. This cancels the snooze.</p>
+        </div>
+      </div>
+
+      <div class="section" id="calendar">
+        <h2>Weekly Calendar</h2>
+        <p>The calendar row shows the current week (Sunday through Saturday) and lets you plan ahead.</p>
+
+        <div class="ref-item">
+          <h4>Enabling the calendar</h4>
+          <p>Go to Account (click your email) → Settings → toggle "Weekly calendar" on.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Scheduling loops</h4>
+          <p>Drag any loop to a day of the week. It will appear under that day. This doesn't change when the loop is due — it's just a visual reminder of when you plan to tackle it.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Today highlight</h4>
+          <p>The current day is highlighted so you can quickly see what you planned for today.</p>
+        </div>
+      </div>
+
+      <div class="section" id="settings">
+        <h2>Settings</h2>
+        <p>Access settings by clicking your email address in the top right, then look under "Settings" in the Account modal.</p>
+
+        <div class="ref-item">
+          <h4>Weekly calendar</h4>
+          <p>Shows or hides the calendar row at the top of the app. When off, you get a simpler two-column layout. Default: off.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Snooze</h4>
+          <p>Enables or disables the snooze feature. When on, you'll see "tomorrow" buttons on loops and the Snoozed section. When off, these are hidden. Default: on.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>History</h4>
+          <p>Shows or hides the Record section at the bottom of the app. The history tracks all your completions and snoozes. Default: off.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Team features</h4>
+          <p>Only appears if you have team members. Enables assignee indicators showing who's responsible for each loop. Default: off (and hidden for solo users).</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Theme</h4>
+          <p>Changes the visual style of the app. Options: Hemingway (default), Clean, Fun (Kids), Roommates, Teacher. All themes use the same labels — only colors and fonts change.</p>
+        </div>
+      </div>
+
+      <div class="section" id="account">
+        <h2>Account &amp; Billing</h2>
+        <p>Click your email address in the top right to open the Account modal.</p>
+
+        <div class="ref-item">
+          <h4>Email</h4>
+          <p>The Google account you signed in with.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Plan</h4>
+          <p>Shows your current subscription: Weekly ($2/week), Monthly ($6/month), or Yearly ($55/year).</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Status</h4>
+          <p>Trial, Active, Past Due, or Cancelled. During your 14-day trial, you have full access to all features.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Manage Billing button</h4>
+          <p>Opens Stripe's billing portal where you can update your payment method, change plans, view invoices, or cancel your subscription.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Invite Team button</h4>
+          <p>Only appears if you have team members. Opens the invite modal to add more people to your workspace.</p>
+        </div>
+      </div>
+
+      <div class="section" id="teams">
+        <h2>Teams &amp; Sharing</h2>
+        <p>Choresight supports sharing a workspace with household members.</p>
+
+        <div class="ref-item">
+          <h4>Inviting someone</h4>
+          <p>Open Account → Invite Team. Enter their email address. They'll receive an email with a link to join your workspace.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Shared loops</h4>
+          <p>Everyone in the workspace sees the same loops. When one person completes a loop, it's completed for everyone.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Team features toggle</h4>
+          <p>When enabled, you'll see colored indicators showing who created or is assigned to each loop. This helps coordinate who's doing what.</p>
+        </div>
+
+        <div class="ref-item">
+          <h4>Leaving a workspace</h4>
+          <p>Currently, contact support at hello@choresight.com to leave a shared workspace or transfer ownership.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Choresight. <a href="/">Home</a> · <a href="/app/">App</a> · <a href="/guide/">Guide</a> · <a href="/help/">About</a> · <a href="mailto:hello@choresight.com">Contact</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Restores the /api/* -> functions mapping the frontend relies on.
+# The deployed bundle's netlify.toml was missing this; the frontend calls
+# /api/create-checkout-session etc., which only works with this redirect.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200

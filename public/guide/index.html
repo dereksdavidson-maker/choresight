@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started Guide — Choresight</title>
+  <meta name="description" content="How to get the most out of Choresight: brain dumps, daily check-ins, and the mindset shift.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --text-primary: #1a1a2e;
+      --text-secondary: #4a4a68;
+      --text-muted: #7c7c91;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fc;
+      --bg-tertiary: #f0f2f7;
+      --accent: #2d5a7b;
+      --accent-light: #3d7a9e;
+      --border: #e2e4eb;
+      --radius: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      line-height: 1.7;
+      background: var(--bg-primary);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100; padding: 16px 0;
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .nav-cta {
+      background: var(--accent); color: white;
+      padding: 10px 20px; border-radius: var(--radius);
+      text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-light); }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+    /* Content */
+    .content {
+      padding: 120px 0 80px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin: 48px 0 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin: 32px 0 12px;
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    ul, ol {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--text-primary);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .section {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .callout {
+      background: var(--bg-secondary);
+      padding: 24px;
+      border-radius: var(--radius);
+      margin: 24px 0;
+      border-left: 4px solid var(--accent);
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .closing {
+      background: var(--bg-secondary);
+      padding: 40px;
+      border-radius: var(--radius);
+      margin-top: 48px;
+    }
+
+    .closing h2 {
+      margin-top: 0;
+      color: var(--text-primary);
+    }
+
+    .closing p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-tertiary);
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .content { padding: 100px 0 60px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">Choresight</a>
+      <a href="/app/" class="nav-cta">Open App</a>
+    </div>
+  </nav>
+
+  <div class="content">
+    <div class="container">
+      <h1>Getting Started Guide</h1>
+      <p class="subtitle">Though you can use Choresight as a traditional to-do list, the magic comes from an essential mindset shift:</p>
+      <p class="subtitle"><strong>These aren't tasks. They're loops — recurring moments to notice what needs attention.</strong></p>
+      <p class="subtitle" style="font-size: 0.95rem;">For a complete reference of every button and feature, see the <a href="/manual/">Manual</a>.</p>
+
+      <div class="section">
+        <h2>The Mindset Shift</h2>
+        
+        <div class="callout">
+          <p><strong>When something comes up due in Choresight, it's due to think about — not necessarily due to do.</strong></p>
+          <p>The point is brain training. Looking at a loop, thinking about it, and deciding it doesn't need doing right now is still a win. You noticed. That's the skill you're building.</p>
+        </div>
+
+        <p>Over time, you'll start noticing things <em>before</em> Choresight reminds you. The hamper filling up. The fridge running low. The floor that needs sweeping. When that happens, Choresight has done its job.</p>
+      </div>
+
+      <div class="section">
+        <h2>Step 1: The Brain Dump (with your partner)</h2>
+        <p>If you share a household with a partner, start here. Schedule 30 minutes together.</p>
+        
+        <h3>What to do:</h3>
+        <ol>
+          <li><strong>Each person lists every recurring task they can think of.</strong> Don't filter. Don't judge. Just dump. Cleaning, cooking, kids, pets, yard, car, bills, appointments — everything.</li>
+          <li><strong>Compare lists.</strong> You'll probably notice gaps. Tasks one person sees that the other doesn't. That's the invisible labor becoming visible.</li>
+          <li><strong>Discuss who notices what.</strong> Not who <em>does</em> what — who <em>notices</em>. This is the mental load conversation.</li>
+          <li><strong>Add loops to Choresight together.</strong> Set intervals that make sense. Don't overthink it — you can adjust later.</li>
+          <li><strong>Skip what you already notice.</strong> Don't add loops for things you already do without reminding. Choresight is for building new habits, not tracking existing ones.</li>
+        </ol>
+
+        <div class="callout">
+          <p><strong>One-off tasks:</strong> Not everything is a loop. Sometimes you just need to remember to do something once — "buy birthday gift," "schedule dentist." Add these with the interval set to 0 days and 0 hours. They'll go to Needs Sorting and disappear when completed, no repeat.</p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Tip:</strong> This conversation might be uncomfortable. That's okay. The goal isn't to assign blame — it's to make the invisible visible so you can share it.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Step 2: The Daily Check-in (with yourself)</h2>
+        <p>This is the habit that makes Choresight work. Pick a time — morning coffee, lunch break, or evening wind-down — and make it a ritual. Schedule "check Choresight" as your first loop when you have time available for chores.</p>
+
+        <h3>Each day:</h3>
+        <ol>
+          <li><strong>Open Choresight.</strong> Look at your "Must" column.</li>
+          <li><strong>For each loop, decide:</strong>
+            <ul>
+              <li>Do it now?</li>
+              <li>Schedule it for a specific day this week?</li>
+              <li>Snooze it (life happens)?</li>
+            </ul>
+          </li>
+          <li><strong>Move on.</strong> Don't spend more than 2-3 minutes. This is a quick scan, not a planning session.</li>
+        </ol>
+
+        <p>The point isn't to complete everything. The point is to <em>see</em> everything. To hold the full picture of what your household needs in your mind, even briefly.</p>
+      </div>
+
+      <div class="section">
+        <h2>Step 3: The Weekly Reset</h2>
+        <p>Once a week (Saturday morning works well), do a slightly longer check-in.</p>
+
+        <h3>Review:</h3>
+        <ul>
+          <li>What got done this week?</li>
+          <li>What got pushed repeatedly? (Maybe the interval is wrong, or it's not actually important.)</li>
+          <li>Is anything missing? Add it.</li>
+          <li>What did you notice on your own — before Choresight reminded you? Celebrate those moments. That's the habit forming.</li>
+        </ul>
+
+        <h3>Balance habits and outcomes:</h3>
+        <p>Compare what you noticed to what actually got done. Strike the balance: celebrate the growing awareness, but don't lose sight of outcomes. The goal is both — noticing <em>and</em> doing.</p>
+
+        <h3>Plan:</h3>
+        <ul>
+          <li>Look at the week ahead. Anything big coming up?</li>
+          <li>Drag loops to specific days if it helps you plan.</li>
+        </ul>
+
+        <p>This is also a good time to check in with your partner. "Here's what I'm seeing for the week. What are you seeing?"</p>
+      </div>
+
+      <div class="section">
+        <h2>Common Questions</h2>
+
+        <h3>"What if I notice something not in Choresight?"</h3>
+        <p>Great! Add it. Or just do it. The goal is noticing, not tracking everything forever.</p>
+
+        <h3>"What if my partner doesn't want to use the app?"</h3>
+        <p>That's okay. You can use Choresight solo. The brain training works regardless. And sometimes, when your partner sees you noticing more, they get curious.</p>
+
+        <h3>"How do I know when I don't need Choresight anymore?"</h3>
+        <p>When you start noticing things before the app reminds you. When you're adding loops after you've already done them, just to track the pattern. When your partner says "you've been different lately." That's when it's working.</p>
+      </div>
+
+      <div class="closing">
+        <h2>Remember</h2>
+        <p>Choresight is a guide, not a scorecard.</p>
+        <p>The goal isn't a perfect record of completed tasks. The goal is to become someone who sees what needs doing — without being asked.</p>
+        <p>That shift changes everything.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Choresight. <a href="/">Home</a> · <a href="/app/">App</a> · <a href="/manual/">Manual</a> · <a href="/help/">About</a> · <a href="mailto:hello@choresight.com">Contact</a></p>
+    </div>
+  </footer>
+</body>
+</html>

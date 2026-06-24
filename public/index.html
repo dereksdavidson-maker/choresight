@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choresight — Learn to see what needs doing</title>
+  <meta name="description" content="Choresight helps you notice the invisible work around you — before anyone has to ask.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --text: #33335B;
+      --text-muted: #555562;
+      --bg: #FFFFFF;
+      --bg-alt: #f5f6f9;
+      --accent: #FFC370;
+      --accent-alt: #4C8EBD;
+      --radius: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--bg);
+    }
+
+    h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
+    h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+    h3 { font-size: 1.25rem; }
+    p { color: var(--text); opacity: 0.75; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+    @media (max-width: 768px) { section { padding: 60px 0; } }
+
+    /* Navigation */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      z-index: 100; padding: 16px 0;
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .nav-cta {
+      background: var(--accent); color: var(--text);
+      padding: 10px 20px; border-radius: var(--radius);
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* Hero */
+    .hero { padding: 140px 0 80px; text-align: center; }
+    .hero h1 { margin-bottom: 24px; }
+    .hero .subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      max-width: 600px; margin: 0 auto 40px;
+    }
+    .hero-cta {
+      display: inline-block; background: var(--accent); color: var(--text);
+      padding: 16px 32px; border-radius: var(--radius);
+      text-decoration: none; font-weight: 600; font-size: 1.1rem;
+      transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .hero-cta:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .hero-note { margin-top: 16px; font-size: 0.9rem; color: var(--text-muted); }
+    .hero-screenshot {
+      margin-top: 48px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-screenshot img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    /* Problem Section */
+    .problem { background: var(--bg-alt); }
+    .problem-content { max-width: 700px; margin: 0 auto; text-align: center; }
+    .problem h2 { margin-bottom: 24px; }
+    .problem p { font-size: 1.1rem; margin-bottom: 20px; }
+
+    /* How It Works */
+    .how-it-works h2 { text-align: center; margin-bottom: 60px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+    .step { text-align: center; padding: 32px 24px; }
+    .step-number {
+      width: 48px; height: 48px;
+      background: var(--accent-alt); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.25rem; margin: 0 auto 20px;
+    }
+    .step h3 { margin-bottom: 12px; }
+    .step p { font-size: 0.95rem; }
+
+    /* For Who */
+    .for-who { background: var(--bg-alt); }
+    .for-who h2 { text-align: center; margin-bottom: 60px; }
+    .audiences { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+    .audience-card {
+      background: var(--bg); padding: 32px;
+      border-radius: var(--radius);
+    }
+    .audience-card h3 { margin-bottom: 12px; color: var(--accent-alt); }
+    .audience-card p { font-size: 0.95rem; }
+
+    /* Testimonials */
+    .testimonials h2 { text-align: center; margin-bottom: 16px; }
+    .testimonials-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 60px; }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+    .testimonial {
+      background: var(--bg-alt); padding: 32px;
+      border-radius: var(--radius); border-left: 4px solid var(--accent);
+    }
+    .testimonial blockquote {
+      font-size: 1.05rem; font-style: italic;
+      margin-bottom: 20px; line-height: 1.7;
+    }
+    .testimonial cite { font-style: normal; font-size: 0.9rem; color: var(--text-muted); }
+    .testimonial cite strong { color: var(--text); font-weight: 600; display: block; }
+
+    /* Pricing */
+    .pricing { background: var(--bg-alt); }
+    .pricing h2 { text-align: center; margin-bottom: 16px; }
+    .pricing-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 60px; }
+    .pricing-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; max-width: 800px; margin: 0 auto;
+    }
+    .pricing-card {
+      background: var(--bg); padding: 32px;
+      border-radius: var(--radius); text-align: center;
+      border: 2px solid transparent; transition: all 0.2s;
+    }
+    .pricing-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .pricing-card.popular { border-color: var(--accent); position: relative; }
+    .pricing-card.popular::before {
+      content: 'Best Value'; position: absolute; top: -12px; left: 50%;
+      transform: translateX(-50%); background: var(--accent); color: var(--text);
+      font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 12px;
+    }
+    .pricing-period { font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .pricing-amount { font-size: 2.5rem; font-weight: 700; }
+    .pricing-amount span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+    .pricing-savings { color: #3a7d5c; font-size: 0.85rem; font-weight: 500; margin-top: 8px; }
+    .pricing-note { text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.9rem; }
+    .pricing-note strong { color: var(--text); }
+
+    /* Founder Story */
+    .founder { max-width: 700px; margin: 0 auto; }
+    .founder-header { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; }
+    .founder-photo {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .founder h2 { margin-bottom: 0; }
+    .founder p { font-size: 1.05rem; margin-bottom: 20px; line-height: 1.8; }
+    .founder .signature { margin-top: 32px; font-weight: 600; }
+
+    @media (max-width: 600px) {
+      .founder-header { flex-direction: column; text-align: center; }
+      .founder-photo { width: 80px; height: 80px; }
+    }
+
+    /* Final CTA */
+    .final-cta { background: var(--accent-alt); color: white; text-align: center; }
+    .final-cta h2 { color: white; margin-bottom: 24px; }
+    .final-cta p { color: rgba(255,255,255,0.85); margin-bottom: 32px; font-size: 1.1rem; }
+    .final-cta .cta-button {
+      display: inline-block; background: var(--accent); color: var(--text);
+      padding: 16px 32px; border-radius: var(--radius);
+      text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: all 0.2s;
+    }
+    .final-cta .cta-button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+    /* Footer */
+    footer { background: var(--bg-alt); padding: 40px 0; text-align: center; }
+    footer p { font-size: 0.9rem; color: var(--text-muted); }
+    footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    /* Share Section */
+    .share-section { background: var(--bg); }
+    .share-content { max-width: 500px; margin: 0 auto; text-align: center; }
+    .share-content h2 { margin-bottom: 16px; }
+    .share-content > p { margin-bottom: 32px; }
+    .share-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .share-form input {
+      flex: 1; min-width: 240px; padding: 14px 18px;
+      border: 2px solid rgba(0,0,0,0.1); border-radius: var(--radius);
+      font-size: 1rem; font-family: inherit;
+    }
+    .share-form input:focus { outline: none; border-color: var(--accent); }
+    .share-form button {
+      background: var(--accent); color: var(--text);
+      padding: 14px 28px; border: none; border-radius: var(--radius);
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .share-form button:hover { opacity: 0.85; }
+    .share-message { margin-top: 16px; font-size: 0.95rem; min-height: 24px; }
+    .share-message.success { color: #3a7d5c; }
+    .share-message.error { color: #c0392b; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 120px 0 60px; }
+      .pricing-cards { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">Choresight</a>
+      <a href="/app/" class="nav-cta">Sign In</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Learn to see what needs doing.</h1>
+      <p class="subtitle">Choresight helps you notice the invisible work around you — before anyone has to ask.</p>
+      <a href="/app/" class="hero-cta">Get Started — It's Free</a>
+      <p class="hero-note">Free the moment you register. No credit card.</p>
+      <div class="hero-screenshot">
+        <img src="/images/screenshot-dashboard.png" alt="Choresight dashboard showing Must, Should, and Could task columns">
+      </div>
+    </div>
+  </section>
+
+  <section class="problem">
+    <div class="container">
+      <div class="problem-content">
+        <h2>You believe in household equity. You want to do your part.</h2>
+        <p>But you never learned to notice. The dishes in the sink. The impending lack of toilet paper. Dust in its various crannies.</p>
+        <p>Choresight helps you build the habit of seeing — so you can be the partner your partner deserves.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <div class="container">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Add your loops</h3>
+          <p>Brain dump what repeats — daily, weekly, monthly — or choose from pre-populated options. Set how often each loop comes to the front of mind.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>See what's coming</h3>
+          <p>Your dashboard brings each loop to the front of mind as it comes due.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Own your share</h3>
+          <p>No more waiting to be asked. You see it, you handle it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="for-who">
+    <div class="container">
+      <h2>Who it's for</h2>
+      <div class="audiences">
+        <div class="audience-card">
+          <h3>Partners ready to step up</h3>
+          <p>You don't want to be the helper who waits for instructions. You want to be an equal owner of your household. Choresight helps you get there.</p>
+        </div>
+        <div class="audience-card">
+          <h3>Households seeking balance</h3>
+          <p>Share the mental load visibly and fairly. When everyone can see what needs doing, resentment fades and teamwork grows.</p>
+        </div>
+        <div class="audience-card">
+          <h3>Parents teaching responsibility</h3>
+          <p>Help kids develop the skill of noticing — not just completing assigned chores, but learning to see what the household needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <h2>What partners are saying</h2>
+      <p class="testimonials-subtitle">From the people who notice the difference</p>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <blockquote>"For the first time in ten years, I didn't have to ask him to notice the laundry. He just... did it. I almost cried."</blockquote>
+          <cite><strong>Coming soon</strong>Beta tester spouse</cite>
+        </div>
+        <div class="testimonial">
+          <blockquote>"It's not about the chores. It's about feeling like we're actually in this together. That's what changed."</blockquote>
+          <cite><strong>Coming soon</strong>Beta tester spouse</cite>
+        </div>
+        <div class="testimonial">
+          <blockquote>"I used to feel like his manager. Now I feel like his partner. Worth every penny."</blockquote>
+          <cite><strong>Coming soon</strong>Beta tester spouse</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="container">
+      <h2>Free to use. Tip what it's worth.</h2>
+      <p class="pricing-subtitle">The whole app is free. Leave a one-time tip if it earns it — never required.</p>
+      <div class="pricing-cards">
+        <div class="pricing-card popular">
+          <div class="pricing-period">The whole app</div>
+          <div class="pricing-amount">Free<span>always</span></div>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-period">If it earns it</div>
+          <div class="pricing-amount">Tip<span>one time</span></div>
+        </div>
+      </div>
+      <p class="pricing-note">Register and everything's unlocked. Leave a tip from inside the app if you like — $1 minimum, never required.</p>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="container">
+      <div class="founder">
+        <div class="founder-header">
+          <img src="/images/derek.jpg" alt="Derek" class="founder-photo">
+          <h2>Why I built this</h2>
+        </div>
+        <p><em>I thought I was a good partner. I jumped up to do chores when asked.</em></p>
+        <p><em>But I was waiting to be told. I was "helping out" with tasks that were rightfully my responsibility.</em></p>
+        <p><em>My wife wasn't just doing the tasks — she was carrying the mental load of noticing everything, remembering everything, and delegating to me like I was an employee, not a partner. It felt bad to me. For her, it must have been alienating.</em></p>
+        <p><em>When she finally explained it, I was embarrassed. I earnestly tried to do my part. Still, I ran up against my own inexperience and habits of mind. I would walk past an overflowing laundry hamper and not see it. I didn't know how to turn my attention to a list that lived undocumented in my wife's mind.</em></p>
+        <p><em>We tried to-do lists and calendars — each lost its oomph as soon as it was completed. Since they focused on outcomes rather than process, they made a cleaner home but not a better housemate.</em></p>
+        <p><em>So I built Choresight. Not as a chore chart. As a tool to retrain my own attention. To notice the dishwasher that needs emptying. The dog who needs her nails trimmed. The laundry hamper, be it empty or overflowing — before my wife adds it to her invisible list.</em></p>
+        <p><em>You're not a shitty partner. You were just never taught to see. With Choresight, you can teach yourself and bring balance to your relationship.</em></p>
+        <p class="signature"><em>— Derek</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="share-section">
+    <div class="container">
+      <div class="share-content">
+        <h2>Know someone who needs this?</h2>
+        <p>Send them an invite. They'll get the full Choresight app, free — no card, no strings.</p>
+        <div class="share-form">
+          <input type="email" id="share-email" placeholder="Their email address" />
+          <button onclick="sendPartnerInvite()">Send Invite</button>
+        </div>
+        <p id="share-message" class="share-message"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <h2>Ready to start seeing?</h2>
+      <p>Free to use. No credit card, no trial clock — just register and start noticing.</p>
+      <a href="/app/" class="cta-button">Get Started — It's Free</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Choresight. <a href="/app/">App</a> · <a href="/guide/">Guide</a> · <a href="/manual/">Manual</a> · <a href="/help/">About</a> · <a href="/cdn-cgi/l/email-protection#e58d8089898aa5868d8a9780968c828d91cb868a88">Contact</a></p>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    async function sendPartnerInvite() {
+      const emailInput = document.getElementById('share-email');
+      const messageEl = document.getElementById('share-message');
+      const email = emailInput.value.trim().toLowerCase();
+      
+      if (!email || !email.includes('@')) {
+        messageEl.textContent = 'Please enter a valid email address.';
+        messageEl.className = 'share-message error';
+        return;
+      }
+
+      messageEl.textContent = 'Sending...';
+      messageEl.className = 'share-message';
+
+      try {
+        const response = await fetch('/api/invite', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'share',
+            inviteEmail: email
+          })
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          messageEl.textContent = 'Thanks! Send them to choresight.com — it's free to start.';
+          messageEl.className = 'share-message success';
+          emailInput.value = '';
+        } else {
+          messageEl.textContent = data.error || 'Something went wrong. Please try again.';
+          messageEl.className = 'share-message error';
+        }
+      } catch (error) {
+        messageEl.textContent = 'Something went wrong. Please try again.';
+        messageEl.className = 'share-message error';
+      }
+    }
+
+    // Allow Enter key to submit
+    document.get
